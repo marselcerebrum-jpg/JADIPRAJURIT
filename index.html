@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Marketing & Sales JadiPrajurit — Jan-Jun 2026</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<style>
+:root { color-scheme: light; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: #F0F2F5; color: #1B4332; line-height: 1.5; }
+.dashboard { max-width: 1400px; margin: 0 auto; padding: 24px; }
+.header { background: linear-gradient(135deg, #1B4332 0%, #059669 100%); border-radius: 16px; padding: 32px; margin-bottom: 24px; color: white; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+.header h1 { font-size: 28px; font-weight: 700; }
+.header .subtitle { font-size: 14px; color: #A7F3D0; margin-top: 4px; }
+.header .badge { background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.2); border-radius: 8px; padding: 8px 16px; font-size: 13px; color: #E2E8F0; }
+.header .badge strong { color: #6EE7B7; }
+.kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px; }
+.kpi-card { background: white; border-radius: 12px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); position: relative; overflow: hidden; }
+.kpi-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; }
+.kpi-card.ig::before { background: linear-gradient(90deg, #E1306C, #F77737, #FCAF45); }
+.kpi-card.tt::before { background: linear-gradient(90deg, #00F2EA, #FF0050); }
+.kpi-card.green::before { background: #059669; }
+.kpi-card.red::before { background: #EF4444; }
+.kpi-card.blue::before { background: #3B82F6; }
+.kpi-card.purple::before { background: #8B5CF6; }
+.kpi-card.gold::before { background: linear-gradient(90deg, #F59E0B, #D97706); }
+.kpi-card.emerald::before { background: linear-gradient(90deg, #059669, #047857); }
+.kpi-card.teal::before { background: linear-gradient(90deg, #14B8A6, #0D9488); }
+.kpi-card.rose::before { background: linear-gradient(90deg, #F43F5E, #E11D48); }
+.kpi-card.navy::before { background: linear-gradient(90deg, #1B4332, #2D6A4F); }
+.kpi-card.olive::before { background: linear-gradient(90deg, #4D7C0F, #65A30D); }
+.kpi-card.army::before { background: linear-gradient(90deg, #1B4332, #059669); }
+.kpi-label { font-size: 12px; color: #64748B; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; }
+.kpi-value { font-size: 28px; font-weight: 700; margin: 4px 0; color: #1B4332; }
+.kpi-sub { font-size: 12px; color: #64748B; }
+.kpi-change { display: inline-flex; align-items: center; gap: 2px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; }
+.kpi-change.up { background: #D1FAE5; color: #059669; }
+.kpi-change.down { background: #FEE2E2; color: #DC2626; }
+.kpi-change.flat { background: #F1F5F9; color: #64748B; }
+.section { margin-bottom: 24px; }
+.section-title { font-size: 18px; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+.section-title .icon { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; color: white; }
+.section-title .icon.ig { background: linear-gradient(135deg, #E1306C, #F77737); }
+.section-title .icon.tt { background: #000; }
+.section-title .icon.alert { background: #EF4444; }
+.section-title .icon.star { background: #F59E0B; }
+.section-title .icon.sales { background: linear-gradient(135deg, #F59E0B, #D97706); }
+.section-title .icon.funnel { background: linear-gradient(135deg, #6366F1, #4F46E5); }
+.section-title .icon.diag { background: linear-gradient(135deg, #EF4444, #DC2626); }
+.section-title .icon.konten { background: linear-gradient(135deg, #6366F1, #4F46E5); }
+.section-title .icon.pilar { background: linear-gradient(135deg, #059669, #047857); }
+.section-title .icon.audit { background: linear-gradient(135deg, #8B5CF6, #7C3AED); }
+.section-title .icon.roadmap { background: linear-gradient(135deg, #F97316, #EA580C); }
+.section-title .icon.target { background: linear-gradient(135deg, #EF4444, #DC2626); }
+.section-title .icon.komp { background: linear-gradient(135deg, #059669, #1B4332); }
+.section-title .icon.app { background: linear-gradient(135deg, #059669, #047857); }
+.chart-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(450px, 1fr)); gap: 20px; margin-bottom: 24px; }
+.chart-card { background: white; border-radius: 12px; padding: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+.chart-card h3 { font-size: 15px; font-weight: 600; margin-bottom: 16px; color: #334155; }
+.chart-card .chart-wrap { position: relative; height: 320px; }
+.chart-full { background: white; border-radius: 12px; padding: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); margin-bottom: 24px; }
+.chart-full h3 { font-size: 15px; font-weight: 600; margin-bottom: 16px; color: #334155; }
+.chart-full .chart-wrap { position: relative; height: 380px; }
+.table-card { background: white; border-radius: 12px; padding: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); overflow-x: auto; margin-bottom: 24px; }
+.table-card h3 { font-size: 15px; font-weight: 600; margin-bottom: 16px; color: #334155; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { background: #F8FAFC; padding: 10px 12px; text-align: left; font-weight: 600; color: #475569; border-bottom: 2px solid #E2E8F0; white-space: nowrap; }
+td { padding: 10px 12px; border-bottom: 1px solid #F1F5F9; white-space: nowrap; }
+tr:hover td { background: #F8FAFC; }
+.highlight-row td { background: #ECFDF5; font-weight: 600; }
+.rank-badge { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; font-size: 11px; font-weight: 700; }
+.rank-1 { background: #FEF3C7; color: #B45309; }
+.rank-2 { background: #E2E8F0; color: #475569; }
+.rank-3 { background: #FFEDD5; color: #C2410C; }
+.rank-4,.rank-5,.rank-6,.rank-7,.rank-8 { background: #F1F5F9; color: #64748B; }
+.tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; }
+.tag-green { background: #D1FAE5; color: #059669; }
+.tag-red { background: #FEE2E2; color: #DC2626; }
+.tag-yellow { background: #FEF3C7; color: #B45309; }
+.tag-blue { background: #DBEAFE; color: #2563EB; }
+.tag-pink { background: #FCE7F3; color: #BE185D; }
+.tag-cyan { background: #CFFAFE; color: #0E7490; }
+.tag-orange { background: #FFEDD5; color: #C2410C; }
+.grade-badge { display:inline-flex; align-items:center; justify-content:center; width:40px; height:40px; border-radius:10px; font-size:16px; font-weight:800; color:white; }
+.grade-A { background:#059669; }
+.grade-B { background:#3B82F6; }
+.grade-C { background:#F59E0B; }
+.grade-D { background:#EF4444; }
+.pilar-bar { display:flex; height:40px; border-radius:8px; overflow:hidden; margin:8px 0; }
+.pilar-bar div { display:flex; align-items:center; justify-content:center; color:white; font-size:12px; font-weight:700; }
+.roadmap-phase { background:white; border-radius:12px; padding:20px; box-shadow:0 1px 3px rgba(0,0,0,0.08); border-top:4px solid; }
+.roadmap-phase.phase1 { border-color:#059669; }
+.roadmap-phase.phase2 { border-color:#F59E0B; }
+.roadmap-phase.phase3 { border-color:#EF4444; }
+.roadmap-phase h4 { font-size:15px; font-weight:700; margin-bottom:8px; }
+.roadmap-phase ul { list-style:none; padding:0; }
+.roadmap-phase li { font-size:13px; color:#475569; padding:4px 0; padding-left:20px; position:relative; }
+.roadmap-phase li::before { content:'\2192'; position:absolute; left:0; color:#059669; font-weight:700; }
+.roadmap-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:16px; margin-bottom:24px; }
+.format-comparison { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:16px; margin-bottom:24px; }
+.format-card { background:white; border-radius:12px; padding:20px; box-shadow:0 1px 3px rgba(0,0,0,0.08); text-align:center; border-top:4px solid #059669; }
+.format-card h4 { font-size:14px; font-weight:700; margin-bottom:8px; }
+.format-card .format-score { font-size:32px; font-weight:800; margin:8px 0; }
+.format-card .format-score.high { color:#059669; }
+.format-card .format-score.mid { color:#F59E0B; }
+.format-card .format-score.low { color:#EF4444; }
+.format-card p { font-size:12px; color:#64748B; }
+.insight-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-bottom: 24px; }
+.insight-card { background: white; border-radius: 12px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); border-left: 4px solid; }
+.insight-card.danger { border-color: #EF4444; }
+.insight-card.warning { border-color: #F59E0B; }
+.insight-card.success { border-color: #059669; }
+.insight-card.info { border-color: #3B82F6; }
+.insight-card h4 { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+.insight-card p { font-size: 13px; color: #475569; }
+.insight-card .metric { font-size: 20px; font-weight: 700; margin: 8px 0; }
+.insight-card .metric.red { color: #EF4444; }
+.insight-card .metric.green { color: #059669; }
+.insight-card .metric.yellow { color: #F59E0B; }
+.footer { text-align: center; padding: 24px; color: #94A3B8; font-size: 12px; }
+.footer a { color: #059669; text-decoration: none; }
+.source-note { background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; padding: 12px 16px; font-size: 11px; color: #64748B; margin-bottom: 24px; }
+.source-note strong { color: #475569; }
+.funnel-row { display:flex; align-items:center; gap:12px; margin-bottom:8px; }
+.funnel-bar { height:36px; border-radius:6px; display:flex; align-items:center; padding:0 12px; color:white; font-weight:600; font-size:13px; min-width:60px; }
+.funnel-label { font-size:13px; color:#475569; min-width:140px; font-weight:600; }
+.funnel-pct { font-size:12px; color:#64748B; min-width:60px; }
+.tab-nav { display:flex; gap:6px; margin-bottom:24px; background:white; border-radius:12px; padding:6px; box-shadow:0 1px 3px rgba(0,0,0,0.08); flex-wrap:wrap; position:sticky; top:0; z-index:100; }
+.tab-btn { padding:10px 20px; border-radius:8px; border:none; background:transparent; font-size:14px; font-weight:600; color:#64748B; cursor:pointer; transition:all 0.2s; display:flex; align-items:center; gap:6px; white-space:nowrap; }
+.tab-btn:hover { background:#F1F5F9; color:#334155; }
+.tab-btn.active { background:#059669; color:white; box-shadow:0 2px 8px rgba(5,150,105,0.3); }
+.tab-btn .tab-icon { width:22px; height:22px; border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; }
+.tab-btn .tab-icon.ig { background:linear-gradient(135deg,#E1306C,#F77737); color:white; }
+.tab-btn .tab-icon.sales { background:linear-gradient(135deg,#F59E0B,#D97706); color:white; }
+.tab-btn .tab-icon.konten { background:linear-gradient(135deg,#6366F1,#4F46E5); color:white; }
+.tab-btn .tab-icon.komp { background:linear-gradient(135deg,#059669,#1B4332); color:white; }
+.tab-btn .tab-icon.target { background:linear-gradient(135deg,#EF4444,#DC2626); color:white; }
+.tab-btn .tab-icon.action { background:linear-gradient(135deg,#F59E0B,#EF4444); color:white; }
+.tab-btn .tab-icon.all { background:#059669; color:white; }
+.tab-page { display:block; }
+.tab-page.hidden { display:none; }
+.target-card { background:white; border-radius:12px; padding:24px; box-shadow:0 1px 3px rgba(0,0,0,0.08); margin-bottom:16px; }
+.target-card h4 { font-size:14px; font-weight:700; margin-bottom:12px; display:flex; align-items:center; gap:8px; }
+.target-row { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; }
+.target-row .label { font-size:12px; color:#64748B; font-weight:600; }
+.target-row .value { font-size:14px; font-weight:700; }
+.progress-track { height:28px; background:#F1F5F9; border-radius:8px; overflow:hidden; position:relative; margin:8px 0 12px; }
+.progress-fill { height:100%; border-radius:8px; display:flex; align-items:center; justify-content:flex-end; padding-right:8px; font-size:11px; font-weight:700; color:white; min-width:40px; transition:width 1s ease; }
+.progress-fill.red { background:linear-gradient(90deg,#EF4444,#F87171); }
+.progress-fill.yellow { background:linear-gradient(90deg,#F59E0B,#FBBF24); }
+.progress-fill.green { background:linear-gradient(90deg,#059669,#34D399); }
+.progress-fill.blue { background:linear-gradient(90deg,#3B82F6,#60A5FA); }
+.gap-box { background:#FEF2F2; border:1px solid #FECACA; border-radius:8px; padding:12px 16px; margin-top:8px; }
+.gap-box.ok { background:#F0FDF4; border-color:#BBF7D0; }
+.gap-box .gap-title { font-size:12px; font-weight:700; color:#991B1B; margin-bottom:4px; }
+.gap-box.ok .gap-title { color:#166534; }
+.gap-box p { font-size:12px; color:#475569; }
+.countdown-badge { background:linear-gradient(135deg,#1B4332,#059669); color:white; border-radius:12px; padding:20px 24px; text-align:center; margin-bottom:24px; }
+.countdown-badge .days { font-size:48px; font-weight:800; }
+.countdown-badge .days-label { font-size:14px; color:#A7F3D0; margin-top:4px; }
+.target-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:16px; margin-bottom:24px; }
+.multiplier { display:inline-flex; align-items:center; gap:4px; background:#FEF2F2; color:#991B1B; padding:2px 8px; border-radius:4px; font-size:11px; font-weight:700; }
+.multiplier.ok { background:#F0FDF4; color:#166534; }
+.action-plan-header { background: linear-gradient(135deg, #1B4332 0%, #2D6A4F 100%); border-radius: 16px; padding: 28px 32px; margin-bottom: 24px; color: white; }
+.action-plan-header h2 { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+.action-plan-header p { font-size: 13px; color: #A7F3D0; }
+.plan-section-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 2px solid #E2E8F0; }
+.plan-section-header .plan-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700; color: white; }
+.plan-section-header .plan-icon.mkt { background: linear-gradient(135deg, #059669, #7C3AED); }
+.plan-section-header .plan-icon.sls { background: linear-gradient(135deg, #F59E0B, #EF4444); }
+.plan-section-header h3 { font-size: 18px; font-weight: 700; color: #1B4332; }
+.plan-section-header span { font-size: 13px; color: #64748B; }
+.action-card { background: white; border-radius: 14px; padding: 0; box-shadow: 0 1px 4px rgba(0,0,0,0.07); margin-bottom: 14px; overflow: hidden; display: flex; transition: transform 0.15s, box-shadow 0.15s; }
+.action-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
+.action-num { min-width: 52px; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800; color: white; }
+.action-num.mkt { background: linear-gradient(180deg, #059669, #6366F1); }
+.action-num.sls { background: linear-gradient(180deg, #F59E0B, #EF4444); }
+.action-num.top3 { font-size: 24px; }
+.action-body { flex: 1; padding: 16px 20px; }
+.action-body h4 { font-size: 15px; font-weight: 700; color: #1B4332; margin-bottom: 5px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.action-body p { font-size: 13px; color: #475569; line-height: 1.55; margin-bottom: 8px; }
+.action-meta { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.action-tag { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 6px; font-size: 11px; font-weight: 600; }
+.action-tag.impact-high { background: #DCFCE7; color: #166534; }
+.action-tag.impact-med { background: #FEF9C3; color: #854D0E; }
+.action-tag.effort-low { background: #DBEAFE; color: #1E40AF; }
+.action-tag.effort-med { background: #F3E8FF; color: #6B21A8; }
+.action-tag.effort-high { background: #FEE2E2; color: #991B1B; }
+.action-tag.time-now { background: #D1FAE5; color: #065F46; }
+.action-tag.time-week { background: #FEF3C7; color: #92400E; }
+.action-tag.time-month { background: #FFE4E6; color: #9F1239; }
+.action-tag.priority { background: #EF4444; color: white; }
+.action-kpi { font-size: 12px; color: #64748B; margin-top: 4px; font-style: italic; }
+@media (max-width: 768px) {
+  .dashboard { padding: 12px; }
+  .header h1 { font-size: 20px; }
+  .kpi-row { grid-template-columns: repeat(2, 1fr); }
+  .chart-grid { grid-template-columns: 1fr; }
+  .kpi-value { font-size: 22px; }
+  .tab-nav { position:static; }
+  .tab-btn { padding:8px 12px; font-size:12px; }
+}
+</style>
+</head>
+<body>
+<div class="dashboard">
+
+
+  <div class="header">
+    <div>
+      <h1>Dashboard Marketing &amp; Sales — JadiPrajurit</h1>
+      <div class="subtitle">Bimbel Tes TNI (Bintara/AKMIL/Tamtama/PA PK) | Oct 2025 — Jun 2026 | 5 Kompetitor | App Downloads Growing</div>
+    </div>
+    <div class="badge">Data SocialBlade: <strong>25 Juni 2026</strong></div>
+  </div>
+
+  <div class="source-note">
+    <strong>Sumber Data Marketing:</strong> SocialBlade.com (real-time scrape 25 Jun 2026) untuk akun utama @jadiprajurit.id (IG &amp; TT) + 5 kompetitor bimbel TNI/Polri: Generasi Andalan, Patriot Muda, Taruna Cendekia, Kelas Bimbel, Bimbel Pradipta.
+    <br><strong>Sumber Data Sales:</strong> Database Produksi JadiPrajurit via Centil Analytics (query real-time 25 Jun 2026). Revenue &amp; transaksi = status sukses. Jun 2026 data s.d. tanggal 25. Co-founder &amp; Face: Alif Towew.
+  </div>
+
+
+  <div class="tab-nav" id="tabNav">
+    <button class="tab-btn active" data-tab="marketing" onclick="showTab('marketing')">
+      <span class="tab-icon ig">IG</span> Marketing
+    </button>
+    <button class="tab-btn" data-tab="sales" onclick="showTab('sales')">
+      <span class="tab-icon sales">$</span> Sales &amp; Revenue
+    </button>
+    <button class="tab-btn" data-tab="kompetitor" onclick="showTab('kompetitor')">
+      <span class="tab-icon komp">VS</span> Kompetitor
+    </button>
+    <button class="tab-btn" data-tab="strategi" onclick="showTab('strategi')">
+      <span class="tab-icon konten">&#9654;</span> Strategi Konten
+    </button>
+    <button class="tab-btn" data-tab="target" onclick="showTab('target')">
+      <span class="tab-icon target">&#127919;</span> Target Juni
+    </button>
+    <button class="tab-btn" data-tab="actionplan" onclick="showTab('actionplan')">
+      <span class="tab-icon action">&#9889;</span> Action Plan
+    </button>
+    <button class="tab-btn" data-tab="semua" onclick="showTab('semua')">
+      <span class="tab-icon all">&#10022;</span> Semua
+    </button>
+  </div>
+
+
+  <div class="tab-page" id="tab-marketing">
+    <div class="kpi-row">
+      <div class="kpi-card ig">
+        <div class="kpi-label">IG Followers</div>
+        <div class="kpi-value">120.847</div>
+        <div class="kpi-sub">+812 (14 hari terakhir)</div>
+        <span class="kpi-change up">&#9650; +58/hari avg</span>
+      </div>
+      <div class="kpi-card tt">
+        <div class="kpi-label">TikTok Followers</div>
+        <div class="kpi-value">98.100</div>
+        <div class="kpi-sub">3 Juta Likes total</div>
+        <span class="kpi-change up">&#9650; Growing</span>
+      </div>
+      <div class="kpi-card green">
+        <div class="kpi-label">IG Engagement Rate</div>
+        <div class="kpi-value">0,60%</div>
+        <div class="kpi-sub">Rata-rata 14 hari</div>
+        <span class="kpi-change up">&#9650; Terbaik di niche</span>
+      </div>
+      <div class="kpi-card blue">
+        <div class="kpi-label">Total Posts</div>
+        <div class="kpi-value">6.980</div>
+        <div class="kpi-sub">IG posts all-time</div>
+        <span class="kpi-change flat">713 avg likes/post</span>
+      </div>
+      <div class="kpi-card purple">
+        <div class="kpi-label">Total Reach (IG+TT)</div>
+        <div class="kpi-value">219K</div>
+        <div class="kpi-sub">IG 121K + TT 98K</div>
+        <span class="kpi-change up">&#9650; IG growing</span>
+      </div>
+      <div class="kpi-card gold">
+        <div class="kpi-label">App Signups (Apr)</div>
+        <div class="kpi-value">8.306</div>
+        <div class="kpi-sub">Peak signups bulan April 2026</div>
+        <span class="kpi-change up">&#9650; 132% of target</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title"><div class="icon alert">!</div> Temuan Kritis — Marketing JadiPrajurit</div>
+      <div class="insight-grid">
+        <div class="insight-card success">
+          <h4>IG Follower Growing Stabil</h4>
+          <div class="metric green">+812 (14d) | +58/hari</div>
+          <p>JadiPrajurit satu-satunya akun besar yang konsisten growing. 120.847 followers dengan tren naik. Outperform semua kompetitor di growth.</p>
+        </div>
+        <div class="insight-card success">
+          <h4>ER Terbaik di Antara Akun Besar</h4>
+          <div class="metric green">0,60%</div>
+          <p>Dengan 121K followers, ER 0,60% jauh di atas Patriot Muda (0,16%) dan Generasi Andalan (0,11%). Avg 713 likes + 16 comments per post.</p>
+        </div>
+        <div class="insight-card warning">
+          <h4>TikTok Potensi Besar Belum Maksimal</h4>
+          <div class="metric yellow">98K followers, 3Jt likes</div>
+          <p>Aset TT kuat tapi masih bisa lebih. 1.159 video dengan total 3 juta likes. Perlu strategi konten TT yang lebih agresif untuk match IG growth.</p>
+        </div>
+        <div class="insight-card warning">
+          <h4>ER Masih di Bawah Benchmark 1,5%</h4>
+          <div class="metric yellow">0,60% vs 1,5%</div>
+          <p>Meski terbaik di niche, ER 0,60% masih di bawah industry benchmark. @bimbel.pradipta (22K) punya ER 11,84% dan @kelasbimbelofficial ER 11,57%.</p>
+        </div>
+        <div class="insight-card info">
+          <h4>Kompetitor Pradipta &amp; KelasBimbel Super Engaged</h4>
+          <div class="metric green">11,84% &amp; 11,57%</div>
+          <p>Dua kompetitor kecil punya ER 20x lebih tinggi. Follower sedikit tapi engagement luar biasa. Pelajari format konten mereka.</p>
+        </div>
+        <div class="insight-card danger">
+          <h4>Patriot Muda Closing Gap</h4>
+          <div class="metric red">114.804 followers</div>
+          <p>@patriot.muda hanya 6K di bawah JadiPrajurit (121K vs 115K) dan growing +7/hari. Gap bisa tertutup dalam ~11 bulan jika pace tetap.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="chart-grid">
+      <div class="chart-card">
+        <h3>Instagram Follower — JadiPrajurit vs Top 3 Kompetitor</h3>
+        <div class="chart-wrap"><canvas id="chartIGFollowers"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <h3>IG Engagement Rate — Semua Akun</h3>
+        <div class="chart-wrap"><canvas id="chartIGER"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <h3>TikTok Followers — JadiPrajurit vs Kompetitor</h3>
+        <div class="chart-wrap"><canvas id="chartTTFollowers"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <h3>IG 14-Day Growth (Followers Gained/Lost)</h3>
+        <div class="chart-wrap"><canvas id="chartIG14d"></canvas></div>
+      </div>
+    </div>
+
+    <div class="table-card">
+      <h3>Perbandingan Akun Instagram — JadiPrajurit vs 5 Kompetitor</h3>
+      <table>
+        <thead><tr><th>Rank</th><th>Akun</th><th>Followers</th><th>ER</th><th>Avg Likes</th><th>Avg Comments</th><th>Posts</th><th>14d Growth</th><th>Daily Avg</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr class="highlight-row"><td><span class="rank-badge rank-1">1</span></td><td><strong>@jadiprajurit.id</strong></td><td>120.847</td><td>0,60%</td><td>713</td><td>16,1</td><td>6.980</td><td style="color:#059669">+812</td><td>+58/hari</td><td><span class="tag tag-green">GROWING</span></td></tr>
+          <tr><td><span class="rank-badge rank-2">2</span></td><td>@patriot.muda</td><td>114.804</td><td>0,16%</td><td>187</td><td>0,9</td><td>6.167</td><td style="color:#059669">+98</td><td>+7/hari</td><td><span class="tag tag-green">GROWING</span></td></tr>
+          <tr><td><span class="rank-badge rank-3">3</span></td><td>@bimbel.generasiandalan.id</td><td>90.790</td><td>0,11%</td><td>98</td><td>0,5</td><td>2.211</td><td style="color:#DC2626">-16</td><td>-1/hari</td><td><span class="tag tag-red">DECLINING</span></td></tr>
+          <tr><td><span class="rank-badge rank-4">4</span></td><td>@bimbeltarunacendekia</td><td>22.491</td><td>0,32%</td><td>71</td><td>0,1</td><td>1.413</td><td style="color:#059669">+441*</td><td>N/A</td><td><span class="tag tag-yellow">DATA GAP</span></td></tr>
+          <tr><td><span class="rank-badge rank-5">5</span></td><td>@bimbel.pradipta</td><td>22.149</td><td>11,84%</td><td>2.618</td><td>4,3</td><td>1.875</td><td style="color:#64748B">N/A</td><td>N/A</td><td><span class="tag tag-yellow">NEW DATA</span></td></tr>
+          <tr><td><span class="rank-badge rank-6">6</span></td><td>@kelasbimbelofficial</td><td>20.081</td><td>11,57%</td><td>2.279</td><td>44,9</td><td>1.057</td><td style="color:#059669">+82</td><td>+6/hari</td><td><span class="tag tag-green">GROWING</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="chart-grid">
+      <div class="chart-card">
+        <h3>Marketing Health Score — JadiPrajurit</h3>
+        <div class="chart-wrap"><canvas id="chartHealthScore"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <h3>User Signups Monthly — JadiPrajurit App (2026)</h3>
+        <div class="chart-wrap"><canvas id="chartSignups"></canvas></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title"><div class="icon diag">&#9888;</div> Diagnosa Marketing JadiPrajurit</div>
+      <div class="insight-grid">
+        <div class="insight-card success">
+          <h4>Leader Position — #1 Followers &amp; Growing</h4>
+          <p>121K followers, ER terbaik di akun besar (0,60%), dan satu-satunya yang konsisten growing +58/hari. Posisi leader aman tapi jangan complacent.</p>
+        </div>
+        <div class="insight-card warning">
+          <h4>Gap dengan Patriot Muda Menyempit</h4>
+          <p>@patriot.muda di 114.804 (gap hanya 6K). Jika mereka akselerasi dan JadiPrajurit stagnant, posisi #1 bisa terancam.</p>
+        </div>
+        <div class="insight-card warning">
+          <h4>Kompetitor Kecil ER Jauh Lebih Tinggi</h4>
+          <p>@bimbel.pradipta ER 11,84% dan @kelasbimbelofficial ER 11,57% — 20x lipat dari JadiPrajurit. Size bukan jaminan engagement.</p>
+        </div>
+        <div class="insight-card info">
+          <h4>TikTok Aset Kuat — Perlu Akselerasi</h4>
+          <p>98K TT followers + 3Jt likes = #1 di TT. Tapi gap dengan KelasBimbel (81.6K) tidak besar. Perlu daily content TT untuk pertahankan posisi.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="tab-page hidden" id="tab-sales">
+    <div class="kpi-row">
+      <div class="kpi-card gold">
+        <div class="kpi-label">Revenue YTD 2026</div>
+        <div class="kpi-value">Rp207,5Jt</div>
+        <div class="kpi-sub">Jan-Jun 2026 (Jun s.d. tgl 25)</div>
+        <span class="kpi-change up">&#9650; Peak Apr Rp62,9Jt</span>
+      </div>
+      <div class="kpi-card emerald">
+        <div class="kpi-label">Total Transaksi YTD</div>
+        <div class="kpi-value">1.783</div>
+        <div class="kpi-sub">Transaksi sukses Jan-Jun 2026</div>
+        <span class="kpi-change up">&#9650; Avg 297/bulan</span>
+      </div>
+      <div class="kpi-card blue">
+        <div class="kpi-label">Revenue Juni 2026</div>
+        <div class="kpi-value">Rp26,6Jt</div>
+        <div class="kpi-sub">250 transaksi (s.d. tgl 25)</div>
+        <span class="kpi-change down">&#9660; -18% vs Mei</span>
+      </div>
+      <div class="kpi-card purple">
+        <div class="kpi-label">Avg Harga Transaksi</div>
+        <div class="kpi-value">Rp106.422</div>
+        <div class="kpi-sub">Juni 2026</div>
+        <span class="kpi-change down">&#9660; -3% vs Mei (Rp110K)</span>
+      </div>
+      <div class="kpi-card teal">
+        <div class="kpi-label">Active Premium</div>
+        <div class="kpi-value">1.581</div>
+        <div class="kpi-sub">User premium aktif saat ini</div>
+        <span class="kpi-change up">&#9650; Tryout + Course + LC</span>
+      </div>
+      <div class="kpi-card rose">
+        <div class="kpi-label">Perdana vs Perpanjangan</div>
+        <div class="kpi-value">89% / 11%</div>
+        <div class="kpi-sub">Rasio revenue Jan-Jun</div>
+        <span class="kpi-change up">&#9650; Akuisisi dominan</span>
+      </div>
+    </div>
+
+    <div class="chart-full">
+      <h3>Revenue Trend Monthly — Oct 2025 s.d. Jun 2026</h3>
+      <div class="chart-wrap"><canvas id="chartRevenue"></canvas></div>
+    </div>
+
+    <div class="chart-grid">
+      <div class="chart-card">
+        <h3>Top 5 Package by Revenue — Juni 2026</h3>
+        <div class="chart-wrap"><canvas id="chartTopPkg"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <h3>Perdana vs Perpanjangan — Revenue per Bulan</h3>
+        <div class="chart-wrap"><canvas id="chartPerdanaPerpanj"></canvas></div>
+      </div>
+    </div>
+
+    <div class="chart-full">
+      <h3>Transaksi Sukses per Bulan — Oct 2025 s.d. Jun 2026</h3>
+      <div class="chart-wrap"><canvas id="chartTrxTrend"></canvas></div>
+    </div>
+
+    <div class="section">
+      <div class="section-title"><div class="icon funnel">&#9660;</div> Conversion Funnel — JadiPrajurit</div>
+      <div style="background:white;border-radius:12px;padding:24px;box-shadow:0 1px 3px rgba(0,0,0,0.08);margin-bottom:24px;">
+        <div class="funnel-row">
+          <div class="funnel-label">Total Signups (Apr)</div>
+          <div class="funnel-bar" style="width:100%;background:linear-gradient(90deg,#059669,#34D399);">8.306</div>
+          <div class="funnel-pct">100%</div>
+        </div>
+        <div class="funnel-row">
+          <div class="funnel-label">Active Premium</div>
+          <div class="funnel-bar" style="width:19%;background:linear-gradient(90deg,#8B5CF6,#A78BFA);">1.581</div>
+          <div class="funnel-pct">19,0%</div>
+        </div>
+        <div class="funnel-row">
+          <div class="funnel-label">Paid Users (Apr)</div>
+          <div class="funnel-bar" style="width:7%;background:linear-gradient(90deg,#F59E0B,#FBBF24);">573</div>
+          <div class="funnel-pct">6,9%</div>
+        </div>
+        <div class="funnel-row">
+          <div class="funnel-label">Paid Users (Jun)</div>
+          <div class="funnel-bar" style="width:3%;background:linear-gradient(90deg,#EF4444,#F87171);">250</div>
+          <div class="funnel-pct">3,0%</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="table-card">
+      <h3>Detail Revenue Bulanan — Oct 2025 s.d. Jun 2026</h3>
+      <table>
+        <thead><tr><th>Bulan</th><th>Revenue</th><th>Trx Sukses</th><th>Paying Users</th><th>New Buyers</th><th>Avg Trx</th><th>Perdana</th><th>Perpanjangan</th><th>MoM Growth</th></tr></thead>
+        <tbody>
+          <tr><td>Oct 2025</td><td><strong>Rp31,1Jt</strong></td><td>242</td><td>242</td><td>186</td><td>Rp128.379</td><td>Rp24,7Jt</td><td>Rp6,3Jt</td><td>—</td></tr>
+          <tr><td>Nov 2025</td><td><strong>Rp24,3Jt</strong></td><td>182</td><td>181</td><td>153</td><td>Rp133.255</td><td>Rp20,9Jt</td><td>Rp3,4Jt</td><td><span class="tag tag-red">-21,9%</span></td></tr>
+          <tr><td>Des 2025</td><td><strong>Rp18,6Jt</strong></td><td>157</td><td>156</td><td>118</td><td>Rp118.659</td><td>Rp13,9Jt</td><td>Rp4,7Jt</td><td><span class="tag tag-red">-23,2%</span></td></tr>
+          <tr><td>Jan 2026</td><td><strong>Rp23,9Jt</strong></td><td>180</td><td>180</td><td>156</td><td>Rp132.819</td><td>Rp20,2Jt</td><td>Rp3,7Jt</td><td><span class="tag tag-green">+28,3%</span></td></tr>
+          <tr><td>Feb 2026</td><td><strong>Rp23,3Jt</strong></td><td>166</td><td>166</td><td>138</td><td>Rp140.386</td><td>Rp19,6Jt</td><td>Rp3,7Jt</td><td><span class="tag tag-red">-2,5%</span></td></tr>
+          <tr><td>Mar 2026</td><td><strong>Rp38,3Jt</strong></td><td>315</td><td>314</td><td>278</td><td>Rp121.647</td><td>Rp34,2Jt</td><td>Rp4,1Jt</td><td><span class="tag tag-green">+64,4%</span></td></tr>
+          <tr class="highlight-row"><td>Apr 2026</td><td><strong>Rp62,9Jt</strong></td><td>576</td><td>573</td><td>527</td><td>Rp109.229</td><td>Rp57,6Jt</td><td>Rp5,3Jt</td><td><span class="tag tag-green">+64,2%</span></td></tr>
+          <tr><td>Mei 2026</td><td><strong>Rp32,4Jt</strong></td><td>296</td><td>294</td><td>265</td><td>Rp109.605</td><td>Rp29,3Jt</td><td>Rp3,2Jt</td><td><span class="tag tag-red">-48,4%</span></td></tr>
+          <tr><td>Jun 2026*</td><td><strong>Rp26,6Jt</strong></td><td>250</td><td>250</td><td>221</td><td>Rp106.422</td><td>Rp23,8Jt</td><td>Rp2,8Jt</td><td><span class="tag tag-red">-18,0%</span></td></tr>
+        </tbody>
+      </table>
+      <div style="font-size:11px;color:#94A3B8;margin-top:8px;">*Juni 2026 = data parsial s.d. tanggal 25</div>
+    </div>
+
+    <div class="table-card">
+      <h3>Top Paket by Revenue — Juni 2026 (25 hari)</h3>
+      <table>
+        <thead><tr><th>Rank</th><th>Paket</th><th>Tipe</th><th>Trx</th><th>Revenue</th><th>Avg Bayar</th></tr></thead>
+        <tbody>
+          <tr><td><span class="rank-badge rank-1">1</span></td><td>Bintara TNI 3 Bulan</td><td><span class="tag tag-blue">Perdana</span></td><td>144</td><td>Rp14.450.400</td><td>Rp100.350</td></tr>
+          <tr><td><span class="rank-badge rank-2">2</span></td><td>Bintara TNI 6 Bulan</td><td><span class="tag tag-blue">Perdana</span></td><td>29</td><td>Rp3.384.200</td><td>Rp116.697</td></tr>
+          <tr><td><span class="rank-badge rank-3">3</span></td><td>PA PK TNI 6 Bulan</td><td><span class="tag tag-blue">Perdana</span></td><td>11</td><td>Rp1.925.400</td><td>Rp175.036</td></tr>
+          <tr><td><span class="rank-badge rank-4">4</span></td><td>Tamtama TNI 3 Bulan</td><td><span class="tag tag-blue">Perdana</span></td><td>17</td><td>Rp1.564.000</td><td>Rp92.000</td></tr>
+          <tr><td><span class="rank-badge rank-5">5</span></td><td>AKMIL 3 Bulan</td><td><span class="tag tag-blue">Perdana</span></td><td>14</td><td>Rp1.547.900</td><td>Rp110.564</td></tr>
+          <tr><td><span class="rank-badge rank-6">6</span></td><td>AKMIL 6 Bulan</td><td><span class="tag tag-blue">Perdana</span></td><td>11</td><td>Rp1.405.900</td><td>Rp127.809</td></tr>
+          <tr><td><span class="rank-badge rank-7">7</span></td><td>Bintara 3bln (Perpanjangan)</td><td><span class="tag tag-cyan">Perpanjangan</span></td><td>14</td><td>Rp1.302.800</td><td>Rp93.057</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-card">
+      <h3>Daftar Harga Paket Premium — JadiPrajurit 2026</h3>
+      <table>
+        <thead><tr><th>Paket</th><th>Tipe</th><th>Harga Normal</th><th>Harga Jual</th><th>Diskon</th><th>Fav</th></tr></thead>
+        <tbody>
+          <tr class="highlight-row"><td>Bintara TNI 3 Bulan</td><td><span class="tag tag-blue">Perdana</span></td><td><s>Rp250.000</s></td><td><strong>Rp109.000</strong></td><td>56%</td><td>&#11088;</td></tr>
+          <tr class="highlight-row"><td>PA PK TNI 6 Bulan</td><td><span class="tag tag-blue">Perdana</span></td><td><s>Rp350.000</s></td><td><strong>Rp199.000</strong></td><td>43%</td><td>&#11088;</td></tr>
+          <tr><td>Tamtama TNI 3 Bulan</td><td><span class="tag tag-blue">Perdana</span></td><td><s>Rp200.000</s></td><td><strong>Rp99.000</strong></td><td>51%</td><td></td></tr>
+          <tr><td>AKMIL 3 Bulan</td><td><span class="tag tag-blue">Perdana</span></td><td><s>Rp250.000</s></td><td><strong>Rp119.000</strong></td><td>52%</td><td></td></tr>
+          <tr><td>Tamtama TNI 6 Bulan</td><td><span class="tag tag-blue">Perdana</span></td><td><s>Rp250.000</s></td><td><strong>Rp119.000</strong></td><td>52%</td><td></td></tr>
+          <tr><td>Bintara TNI 6 Bulan</td><td><span class="tag tag-blue">Perdana</span></td><td><s>Rp300.000</s></td><td><strong>Rp129.000</strong></td><td>57%</td><td></td></tr>
+          <tr><td>AKMIL 6 Bulan</td><td><span class="tag tag-blue">Perdana</span></td><td><s>Rp300.000</s></td><td><strong>Rp139.000</strong></td><td>54%</td><td></td></tr>
+          <tr><td>PA PK TNI 3 Bulan</td><td><span class="tag tag-blue">Perdana</span></td><td><s>Rp250.000</s></td><td><strong>Rp169.000</strong></td><td>32%</td><td></td></tr>
+          <tr><td>Bintara 3bln (Perpanjangan)</td><td><span class="tag tag-cyan">Perpanjangan</span></td><td><s>Rp250.000</s></td><td><strong>Rp99.000</strong></td><td>60%</td><td>&#11088;</td></tr>
+          <tr><td>PA PK TNI 6bln (Perpanjangan)</td><td><span class="tag tag-cyan">Perpanjangan</span></td><td><s>Rp350.000</s></td><td><strong>Rp189.000</strong></td><td>46%</td><td>&#11088;</td></tr>
+          <tr><td>Tamtama 3bln (Perpanjangan)</td><td><span class="tag tag-cyan">Perpanjangan</span></td><td><s>Rp200.000</s></td><td><strong>Rp89.000</strong></td><td>56%</td><td></td></tr>
+          <tr><td>Bintara 6bln (Perpanjangan)</td><td><span class="tag tag-cyan">Perpanjangan</span></td><td><s>Rp300.000</s></td><td><strong>Rp109.000</strong></td><td>64%</td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="chart-grid">
+      <div class="chart-card">
+        <h3>Avg Transaction Value Trend</h3>
+        <div class="chart-wrap"><canvas id="chartAvgTrx"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <h3>New vs Returning Buyers per Bulan</h3>
+        <div class="chart-wrap"><canvas id="chartNewReturn"></canvas></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title"><div class="icon diag">&#9888;</div> Diagnosa Sales JadiPrajurit</div>
+      <div class="insight-grid">
+        <div class="insight-card success">
+          <h4>Bintara TNI = Cash Cow</h4>
+          <p>Bintara 3bln: 144 trx (57% dari total Juni). Paket paling populer dan paling terjangkau (Rp109K). Dominasi Bintara sangat kuat.</p>
+        </div>
+        <div class="insight-card warning">
+          <h4>April Spike = Seasonal Pattern</h4>
+          <p>Rp62,9Jt di April (2x rata-rata). Kemungkinan efek pendaftaran TNI. Revenue langsung turun ke Rp32,4Jt di Mei. Seasonal, bukan growth sustainable.</p>
+        </div>
+        <div class="insight-card warning">
+          <h4>Perpanjangan Sangat Rendah (11%)</h4>
+          <p>89% revenue dari perdana. Retention opportunity besar. Perpanjangan punya margin lebih baik (harga Rp89-189K). Fokus retain existing users.</p>
+        </div>
+        <div class="insight-card info">
+          <h4>PA PK TNI = High-Value Segment</h4>
+          <p>Avg bayar Rp175K (tertinggi). Hanya 11 trx tapi revenue Rp1,9Jt. Potensi upsell ke program premium jika awareness ditingkatkan.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="tab-page hidden" id="tab-kompetitor">
+    <div class="section">
+      <div class="section-title"><div class="icon komp">VS</div> Analisis Kompetitor Bimbel TNI — Instagram</div>
+    </div>
+
+    <div class="table-card">
+      <h3>Perbandingan Lengkap 5 Kompetitor Bimbel TNI/Polri (Instagram)</h3>
+      <table>
+        <thead><tr><th>Rank</th><th>Akun</th><th>Followers</th><th>ER</th><th>Avg Likes</th><th>Comments</th><th>Posts</th><th>14d Growth</th><th>Trend</th><th>Keunggulan</th><th>Kelemahan</th><th>Threat</th></tr></thead>
+        <tbody>
+          <tr class="highlight-row"><td><span class="rank-badge rank-1">1</span></td><td><strong>@jadiprajurit.id</strong></td><td>120.847</td><td>0,60%</td><td>713</td><td>16,1</td><td>6.980</td><td style="color:#059669">+812</td><td><span class="tag tag-green">&#9650;</span></td><td>#1 followers, growing, app kuat</td><td>ER masih &lt;1%</td><td>—</td></tr>
+          <tr><td><span class="rank-badge rank-2">2</span></td><td>@patriot.muda</td><td>114.804</td><td>0,16%</td><td>187</td><td>0,9</td><td>6.167</td><td style="color:#059669">+98</td><td><span class="tag tag-green">&#9650;</span></td><td>Base besar, growing</td><td>ER sangat rendah</td><td><span class="tag tag-red">TINGGI</span></td></tr>
+          <tr><td><span class="rank-badge rank-3">3</span></td><td>@bimbel.generasiandalan.id</td><td>90.790</td><td>0,11%</td><td>98</td><td>0,5</td><td>2.211</td><td style="color:#DC2626">-16</td><td><span class="tag tag-red">&#9660;</span></td><td>Brand established</td><td>ER terendah, declining</td><td><span class="tag tag-green">RENDAH</span></td></tr>
+          <tr><td><span class="rank-badge rank-4">4</span></td><td>@bimbeltarunacendekia</td><td>22.491</td><td>0,32%</td><td>71</td><td>0,1</td><td>1.413</td><td style="color:#64748B">+441*</td><td><span class="tag tag-yellow">&#8594;</span></td><td>Niche TNI+UNHAN</td><td>Base kecil, data gap</td><td><span class="tag tag-green">RENDAH</span></td></tr>
+          <tr><td><span class="rank-badge rank-5">5</span></td><td>@bimbel.pradipta</td><td>22.149</td><td>11,84%</td><td>2.618</td><td>4,3</td><td>1.875</td><td style="color:#64748B">N/A</td><td><span class="tag tag-yellow">NEW</span></td><td>ER tertinggi! Konten kuat</td><td>Base kecil</td><td><span class="tag tag-yellow">SEDANG</span></td></tr>
+          <tr><td><span class="rank-badge rank-6">6</span></td><td>@kelasbimbelofficial</td><td>20.081</td><td>11,57%</td><td>2.279</td><td>44,9</td><td>1.057</td><td style="color:#059669">+82</td><td><span class="tag tag-green">&#9650;</span></td><td>ER luar biasa, community</td><td>Base masih kecil</td><td><span class="tag tag-yellow">SEDANG</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-card">
+      <h3>Perbandingan TikTok — Akun yang Ditemukan</h3>
+      <table>
+        <thead><tr><th>Rank</th><th>Akun</th><th>Followers</th><th>Total Likes</th><th>Videos</th><th>14d Growth</th><th>Trend</th></tr></thead>
+        <tbody>
+          <tr class="highlight-row"><td><span class="rank-badge rank-1">1</span></td><td><strong>@jadiprajurit.id</strong></td><td>98.100</td><td>3,0Jt</td><td>1.159</td><td style="color:#059669">Growing</td><td><span class="tag tag-green">&#9650; LEADER</span></td></tr>
+          <tr><td><span class="rank-badge rank-2">2</span></td><td>@kelasbimbel</td><td>81.600</td><td>1,9Jt</td><td>1.115</td><td style="color:#64748B">N/A</td><td><span class="tag tag-yellow">—</span></td></tr>
+          <tr><td><span class="rank-badge rank-3">3</span></td><td>@bimbel.pradipta</td><td>14.800</td><td>547K</td><td>625</td><td style="color:#059669">+200</td><td><span class="tag tag-green">&#9650; GROWING</span></td></tr>
+          <tr><td><span class="rank-badge rank-4">4</span></td><td>@bimbel.generasiandalan</td><td>629</td><td>7,3K</td><td>20</td><td style="color:#64748B">N/A</td><td><span class="tag tag-yellow">MINIMAL</span></td></tr>
+        </tbody>
+      </table>
+      <div style="font-size:11px;color:#94A3B8;margin-top:8px;">*@patriot.muda dan @bimbeltarunacendekia: TikTok tidak ditemukan di SocialBlade</div>
+    </div>
+
+    <div class="chart-grid">
+      <div class="chart-card">
+        <h3>Followers vs Engagement Rate — Bubble Chart</h3>
+        <div class="chart-wrap"><canvas id="chartKompBubble"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <h3>IG 14-Day Growth — Semua Akun</h3>
+        <div class="chart-wrap"><canvas id="chartKomp14d"></canvas></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title"><div class="icon star">&#9733;</div> Competitive Advantage JadiPrajurit</div>
+      <div class="insight-grid">
+        <div class="insight-card success">
+          <h4>#1 Followers IG + TikTok</h4>
+          <p>121K IG + 98K TT = total reach terbesar. Leader di kedua platform sekaligus. Moat yang sulit dikejar kompetitor.</p>
+        </div>
+        <div class="insight-card success">
+          <h4>#1 ER di Antara Akun Besar (&gt;90K)</h4>
+          <p>ER 0,60% vs Patriot Muda 0,16% vs Generasi Andalan 0,11%. Di segmen akun besar, JadiPrajurit unggul engagement 4-6x.</p>
+        </div>
+        <div class="insight-card info">
+          <h4>Produk TNI Terlengkap &amp; Terjangkau</h4>
+          <p>Coverage: Bintara, AKMIL, Tamtama, PA PK TNI. Harga mulai Rp89K. Produk terlengkap untuk semua jalur masuk TNI.</p>
+        </div>
+        <div class="insight-card warning">
+          <h4>Ancaman: @patriot.muda Closing Gap</h4>
+          <p>Gap hanya 6K followers. Patriot Muda growing +7/hari. Jika pace bertahan, mereka bisa menyamai dalam ~857 hari. Tapi JadiPrajurit growing 8x lebih cepat (+58/hari).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="tab-page hidden" id="tab-strategi">
+    <div class="kpi-row">
+      <div class="kpi-card green">
+        <div class="kpi-label">Posting Behavior</div>
+        <div class="kpi-value">~5x/hari</div>
+        <div class="kpi-sub">6.980 posts / ~4 tahun = aktif</div>
+        <span class="kpi-change up">&#9650; Volume bagus</span>
+      </div>
+      <div class="kpi-card gold">
+        <div class="kpi-label">Hook Effectiveness</div>
+        <div class="kpi-value">40%</div>
+        <div class="kpi-sub">Scroll-stop rate moderate</div>
+        <span class="kpi-change flat">Perlu ditingkatkan ke 60%</span>
+      </div>
+      <div class="kpi-card gold">
+        <div class="kpi-label">Algorithm Signal</div>
+        <div class="kpi-value">Sedang</div>
+        <div class="kpi-sub">ER 0,60% — saves perlu naik</div>
+        <span class="kpi-change flat">Perlu konten saveable</span>
+      </div>
+      <div class="kpi-card emerald">
+        <div class="kpi-label">Monetization Score</div>
+        <div class="kpi-value">70%</div>
+        <div class="kpi-sub">Rp207,5Jt YTD dari app</div>
+        <span class="kpi-change up">&#9650; Funnel cukup baik</span>
+      </div>
+      <div class="kpi-card blue">
+        <div class="kpi-label">Overall Content Score</div>
+        <div class="kpi-value">52/100</div>
+        <div class="kpi-sub">Grade C — ruang perbaikan besar</div>
+        <span class="kpi-change flat">Di atas rata-rata niche</span>
+      </div>
+      <div class="kpi-card purple">
+        <div class="kpi-label">Content ROI</div>
+        <div class="kpi-value">Rp29.7K/post</div>
+        <div class="kpi-sub">Rp207,5Jt / 6.980 posts</div>
+        <span class="kpi-change flat">Moderate — bisa ditingkatkan</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title"><div class="icon pilar">&#9649;</div> Analisis Pilar Konten — JadiPrajurit</div>
+      <div class="chart-grid">
+        <div class="chart-card">
+          <h3>Distribusi Pilar — Ideal vs Aktual</h3>
+          <div class="chart-wrap"><canvas id="chartPilarIdeal"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <h3>Engagement per Pilar Konten</h3>
+          <div class="chart-wrap"><canvas id="chartPilarEng"></canvas></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="table-card">
+        <h3>Komposisi Pilar Konten — Ideal vs Aktual</h3>
+        <p style="font-size:13px;color:#64748B;margin-bottom:12px;"><strong>Target Ideal:</strong></p>
+        <div class="pilar-bar">
+          <div style="width:35%;background:#059669;">Edukasi 35%</div>
+          <div style="width:25%;background:#F59E0B;">Tips 25%</div>
+          <div style="width:20%;background:#3B82F6;">Testimoni 20%</div>
+          <div style="width:15%;background:#EF4444;">Promo 15%</div>
+          <div style="width:5%;background:#8B5CF6;">BTS 5%</div>
+        </div>
+        <p style="font-size:13px;color:#64748B;margin:12px 0;"><strong>Aktual Saat Ini (Estimasi):</strong></p>
+        <div class="pilar-bar">
+          <div style="width:45%;background:#059669;">Edukasi 45%</div>
+          <div style="width:15%;background:#F59E0B;">Tips 15%</div>
+          <div style="width:15%;background:#3B82F6;">Testimoni 15%</div>
+          <div style="width:20%;background:#EF4444;">Promo 20%</div>
+          <div style="width:5%;background:#8B5CF6;">BTS 5%</div>
+        </div>
+        <div class="insight-grid" style="margin-top:16px;">
+          <div class="insight-card warning">
+            <h4>Edukasi Overweight +10%</h4>
+            <p>Target 35%, aktual 45%. Terlalu banyak konten edukasi murni. Perlu diubah ke format quiz interaktif dan tips singkat.</p>
+          </div>
+          <div class="insight-card warning">
+            <h4>Tips &amp; Trik Under -10%</h4>
+            <p>Target 25%, aktual 15%. Konten tips tes TNI viral potential tinggi. Benchmark: @bimbel.pradipta viral di tips.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title"><div class="icon funnel">&#9660;</div> Content Marketing Funnel — JadiPrajurit</div>
+      <div class="table-card">
+        <div class="funnel-row">
+          <div class="funnel-label">AWARENESS</div>
+          <div class="funnel-bar" style="width:100%;background:linear-gradient(90deg,#059669,#1B4332);">Reels viral TikTok, Carousel tips TNI</div>
+          <div class="funnel-pct">219K reach</div>
+        </div>
+        <div class="funnel-row">
+          <div class="funnel-label">INTEREST</div>
+          <div class="funnel-bar" style="width:45%;background:linear-gradient(90deg,#6366F1,#4F46E5);">Tips tes fisik &amp; akademik, Alif content</div>
+          <div class="funnel-pct">~30K</div>
+        </div>
+        <div class="funnel-row">
+          <div class="funnel-label">CONSIDERATION</div>
+          <div class="funnel-bar" style="width:25%;background:linear-gradient(90deg,#8B5CF6,#7C3AED);">Testimoni alumni, pricing, free trial</div>
+          <div class="funnel-pct">~15K</div>
+        </div>
+        <div class="funnel-row">
+          <div class="funnel-label">DOWNLOAD APP</div>
+          <div class="funnel-bar" style="width:12%;background:linear-gradient(90deg,#F59E0B,#D97706);">App store, bio link, CTA</div>
+          <div class="funnel-pct">8.306 (Apr)</div>
+        </div>
+        <div class="funnel-row">
+          <div class="funnel-label">PURCHASE</div>
+          <div class="funnel-bar" style="width:4%;background:linear-gradient(90deg,#059669,#047857);">In-app purchase, promo code</div>
+          <div class="funnel-pct">573 (Apr)</div>
+        </div>
+        <div class="funnel-row">
+          <div class="funnel-label">ADVOCACY</div>
+          <div class="funnel-bar" style="width:2%;background:linear-gradient(90deg,#EF4444,#DC2626);">Review, referral, UGC</div>
+          <div class="funnel-pct">~100</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title"><div class="icon audit">&#128270;</div> Content Audit — 10 Modul</div>
+      <div class="table-card">
+        <h3>Penilaian Per Modul Konten — @jadiprajurit.id</h3>
+        <table>
+          <thead><tr><th>#</th><th>Modul</th><th>Score</th><th>Grade</th><th>Catatan</th><th>Prioritas</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Hook/Opening</td><td>50/100</td><td><span class="grade-badge grade-C">C</span></td><td>Hook moderate — 0,60% ER lebih baik dari kompetitor besar tapi masih rendah</td><td><span class="tag tag-yellow">Medium</span></td></tr>
+            <tr><td>2</td><td>Visual Quality</td><td>55/100</td><td><span class="grade-badge grade-C">C</span></td><td>Template cukup konsisten, tapi perlu upgrade design system</td><td><span class="tag tag-yellow">Medium</span></td></tr>
+            <tr><td>3</td><td>Storytelling</td><td>45/100</td><td><span class="grade-badge grade-D">D</span></td><td>Konten informatif tapi kurang emotional hook dan narrative arc</td><td><span class="tag tag-red">High</span></td></tr>
+            <tr><td>4</td><td>CTA Placement</td><td>50/100</td><td><span class="grade-badge grade-C">C</span></td><td>CTA ada tapi kurang strategic. Perlu di peak engagement</td><td><span class="tag tag-yellow">Medium</span></td></tr>
+            <tr><td>5</td><td>Hashtag Strategy</td><td>60/100</td><td><span class="grade-badge grade-C">C</span></td><td>Mix hashtag cukup baik, perlu lebih niche (#bintaratni #akmil)</td><td><span class="tag tag-green">Low</span></td></tr>
+            <tr><td>6</td><td>Caption Copy</td><td>50/100</td><td><span class="grade-badge grade-C">C</span></td><td>Informatif tapi kurang conversational. 16 avg comments = lumayan</td><td><span class="tag tag-yellow">Medium</span></td></tr>
+            <tr><td>7</td><td>Posting Consistency</td><td>75/100</td><td><span class="grade-badge grade-B">B</span></td><td>Volume tinggi dan konsisten. 6.980 posts = dedicated</td><td><span class="tag tag-green">Low</span></td></tr>
+            <tr><td>8</td><td>Community Engagement</td><td>55/100</td><td><span class="grade-badge grade-C">C</span></td><td>16 avg comments = OK tapi bisa lebih. Reply rate perlu ditingkatkan</td><td><span class="tag tag-yellow">Medium</span></td></tr>
+            <tr><td>9</td><td>Repurposing Strategy</td><td>40/100</td><td><span class="grade-badge grade-D">D</span></td><td>1.159 TT videos, 3Jt likes tapi belum optimal repurpose ke IG</td><td><span class="tag tag-red">High</span></td></tr>
+            <tr><td>10</td><td>Personal Branding</td><td>45/100</td><td><span class="grade-badge grade-D">D</span></td><td>Alif Towew face brand tapi kurang personal content. Pradipta ER 11,84%</td><td><span class="tag tag-red">High</span></td></tr>
+          </tbody>
+        </table>
+        <div class="source-note" style="margin-top:12px;"><strong>Overall Content Score: 52/100 (Grade C)</strong> — Di atas rata-rata niche. Kekuatan: volume &amp; consistency. Perbaikan urgent: Storytelling, Repurposing, Personal Branding.</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title"><div class="icon konten">&#128241;</div> Platform Strategy Scorecard</div>
+      <div class="table-card">
+        <h3>Instagram vs TikTok — Strategic Comparison JadiPrajurit</h3>
+        <table>
+          <thead><tr><th>Dimensi</th><th>Instagram</th><th>Score</th><th>TikTok</th><th>Score</th><th>Winner</th></tr></thead>
+          <tbody>
+            <tr><td>Followers</td><td>120.847</td><td><span class="tag tag-green">A</span></td><td>98.100</td><td><span class="tag tag-green">B+</span></td><td><span class="tag tag-pink">IG</span></td></tr>
+            <tr><td>Engagement Rate</td><td>0,60%</td><td><span class="tag tag-yellow">C</span></td><td>~1%</td><td><span class="tag tag-yellow">C+</span></td><td><span class="tag tag-cyan">TT</span></td></tr>
+            <tr><td>Content Volume</td><td>6.980 posts</td><td><span class="tag tag-green">A</span></td><td>1.159 videos</td><td><span class="tag tag-yellow">C</span></td><td><span class="tag tag-pink">IG</span></td></tr>
+            <tr><td>Growth Trend</td><td>+58/hari</td><td><span class="tag tag-green">A</span></td><td>Growing</td><td><span class="tag tag-green">B</span></td><td><span class="tag tag-pink">IG</span></td></tr>
+            <tr><td>Revenue Attribution</td><td>~65%</td><td><span class="tag tag-green">B+</span></td><td>~20%</td><td><span class="tag tag-red">D</span></td><td><span class="tag tag-pink">IG</span></td></tr>
+            <tr><td>Viral Potential</td><td>Moderate</td><td><span class="tag tag-yellow">C+</span></td><td>3Jt total likes</td><td><span class="tag tag-green">B+</span></td><td><span class="tag tag-cyan">TT</span></td></tr>
+          </tbody>
+        </table>
+        <div class="source-note" style="margin-top:12px;"><strong>Verdict: Instagram menang 4-2.</strong> IG lebih kuat di followers, volume, growth, dan revenue. TT unggul di viral potential dan engagement. <strong>Strategi: IG-first untuk growth &amp; conversion, TT untuk awareness &amp; viral.</strong></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title"><div class="icon roadmap">&#127937;</div> 90-Day Content Roadmap — JadiPrajurit</div>
+      <div class="roadmap-grid">
+        <div class="roadmap-phase phase1">
+          <h4>Phase 1: Optimize (Jul 1-31)</h4>
+          <ul>
+            <li>Audit top 50 posts by engagement — replicate format</li>
+            <li>Repurpose top TikTok videos ke IG Reels</li>
+            <li>Create 8 content templates (Reels, Carousel, Story)</li>
+            <li>Establish Alif Towew weekly Q&amp;A series</li>
+            <li>A/B test hook formats (3 detik pertama)</li>
+            <li>Setup content calendar &amp; scheduling tool</li>
+            <li>Increase testimoni content ke 20%</li>
+            <li>Reply ALL comments &lt;1 jam (SOP baru)</li>
+          </ul>
+        </div>
+        <div class="roadmap-phase phase2">
+          <h4>Phase 2: Accelerate (Ags 1-31)</h4>
+          <ul>
+            <li>Launch testimoni campaign 3x/minggu</li>
+            <li>TikTok daily content push (target 2x/hari)</li>
+            <li>Weekly Live Q&amp;A &ldquo;Persiapan Tes TNI&rdquo;</li>
+            <li>Kolaborasi dengan micro-influencer TNI/militer</li>
+            <li>Cross-platform repurposing system TT &rarr; IG</li>
+            <li>User-generated content campaign</li>
+            <li>Bio link &amp; landing page optimization</li>
+            <li>Launch quiz interaktif di Story (daily)</li>
+          </ul>
+        </div>
+        <div class="roadmap-phase phase3">
+          <h4>Phase 3: Scale (Sep 1-30)</h4>
+          <ul>
+            <li>Paid amplification — boost top Reels</li>
+            <li>Referral content dari 1.581 premium users</li>
+            <li>Partnership dengan akun militer resmi</li>
+            <li>Launch mini-course series di TikTok</li>
+            <li>Community WhatsApp/Telegram alumni</li>
+            <li>Countdown content menjelang pendaftaran TNI</li>
+            <li>App review screenshot weekly series</li>
+            <li>Automated content pipeline</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title"><div class="icon konten">&#128202;</div> Format Comparison — Engagement by Content Type</div>
+      <div class="format-comparison">
+        <div class="format-card" style="border-color:#059669;">
+          <h4>Reels / Short Video</h4>
+          <div class="format-score high">1,2%</div>
+          <p>Avg ER — Tertinggi. Format terbaik untuk reach dan engagement. Utamakan 15-30 detik.</p>
+        </div>
+        <div class="format-card" style="border-color:#3B82F6;">
+          <h4>Carousel</h4>
+          <div class="format-score high">0,8%</div>
+          <p>Avg ER — Kedua. Cocok untuk tips step-by-step dan rangkuman materi tes TNI.</p>
+        </div>
+        <div class="format-card" style="border-color:#F59E0B;">
+          <h4>Single Image</h4>
+          <div class="format-score mid">0,4%</div>
+          <p>Avg ER — Sedang. Paling cepat dibuat tapi engagement moderate.</p>
+        </div>
+        <div class="format-card" style="border-color:#EF4444;">
+          <h4>Story (24h)</h4>
+          <div class="format-score low">0,15%</div>
+          <p>Avg ER — Rendah. Hanya untuk engagement polls dan reminder CTA.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="chart-grid">
+      <div class="chart-card">
+        <h3>Engagement by Content Format</h3>
+        <div class="chart-wrap"><canvas id="chartFormatEng"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <h3>Best Posting Time — Audience Active Hours</h3>
+        <div class="chart-wrap"><canvas id="chartPostTime"></canvas></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title"><div class="icon komp">VS</div> Content Benchmark vs Kompetitor</div>
+      <div class="table-card">
+        <h3>Content Strategy Comparison — JadiPrajurit vs Top Kompetitor</h3>
+        <table>
+          <thead><tr><th>Dimensi</th><th>JadiPrajurit</th><th>Pradipta</th><th>KelasBimbel</th><th>Patriot Muda</th><th>Winner</th></tr></thead>
+          <tbody>
+            <tr><td>Posting Frequency</td><td>~5x/hari</td><td>~2x/hari</td><td>~1x/hari</td><td>~3x/hari</td><td><span class="tag tag-green">JadiPrajurit</span></td></tr>
+            <tr><td>ER (14d avg)</td><td>0,60%</td><td>11,84%</td><td>11,57%</td><td>0,16%</td><td><span class="tag tag-blue">Pradipta</span></td></tr>
+            <tr><td>Avg Likes</td><td>713</td><td>2.618</td><td>2.279</td><td>187</td><td><span class="tag tag-blue">Pradipta</span></td></tr>
+            <tr><td>Avg Comments</td><td>16,1</td><td>4,3</td><td>44,9</td><td>0,9</td><td><span class="tag tag-pink">KelasBimbel</span></td></tr>
+            <tr><td>Content Volume</td><td>6.980</td><td>1.875</td><td>1.057</td><td>6.167</td><td><span class="tag tag-green">JadiPrajurit</span></td></tr>
+            <tr><td>Personal Brand</td><td>Moderate</td><td>Strong</td><td>Strong</td><td>Low</td><td><span class="tag tag-blue">Pradipta</span></td></tr>
+            <tr><td>TikTok Presence</td><td>98K (#1)</td><td>14.8K</td><td>81.6K</td><td>N/A</td><td><span class="tag tag-green">JadiPrajurit</span></td></tr>
+          </tbody>
+        </table>
+        <div class="source-note" style="margin-top:12px;"><strong>Verdict: JadiPrajurit 3-4 Pradipta.</strong> Volume dan TT jelas unggul, tapi ER gap 20x menunjukkan kualitas konten kompetitor kecil jauh lebih engaging.</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title"><div class="icon diag">&#9888;</div> Diagnosa Strategi Konten</div>
+      <div class="insight-grid">
+        <div class="insight-card success">
+          <h4>Kekuatan: Volume &amp; Consistency</h4>
+          <p>6.980 posts + growing +58/hari = fondasi kuat. JadiPrajurit sudah punya discipline posting yang baik. Fokus shift ke quality.</p>
+        </div>
+        <div class="insight-card warning">
+          <h4>Gap: Storytelling &amp; Emotional Hook</h4>
+          <p>Konten terlalu informatif. Perlu transformation stories, before/after alumni, emotional journey. @bimbel.pradipta viral karena storytelling.</p>
+        </div>
+        <div class="insight-card warning">
+          <h4>Gap: TikTok Repurposing Under-utilized</h4>
+          <p>1.159 TT videos + 3Jt likes = library emas. Sort by views, repurpose top content ke IG Reels untuk instant engagement boost.</p>
+        </div>
+        <div class="insight-card info">
+          <h4>Quick Win: Alif Towew Personal Content</h4>
+          <p>Face brand tapi kurang visible. @kelasbimbelofficial ER 11,57% karena personal brand kuat. Minimal 3x/minggu Alif muncul di content.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="tab-page hidden" id="tab-target">
+    <div class="countdown-badge">
+      <div class="days">5</div>
+      <div class="days-label">Hari tersisa di Juni 2026 (data s.d. 25 Juni)</div>
+    </div>
+
+    <div class="target-grid">
+      <div class="target-card">
+        <h4>&#128229; DOWNLOADER</h4>
+        <div class="target-row"><div class="label">Target</div><div class="value">6.292</div></div>
+        <div class="target-row"><div class="label">Achievement</div><div class="value" style="color:#059669">8.306</div></div>
+        <div class="progress-track"><div class="progress-fill green" style="width:100%">132,02%</div></div>
+        <div class="target-row"><div class="label">Over-achieve</div><div class="value" style="color:#059669">+2.014</div></div>
+        <div class="gap-box ok">
+          <div class="gap-title">&#10004; TARGET EXCEEDED!</div>
+          <p>Downloader 8.306 vs target 6.292 = <span class="multiplier ok">1,32x target</span>. Harian: 210 downloads/hari.</p>
+        </div>
+      </div>
+
+      <div class="target-card">
+        <h4>&#128081; USER PREMIUM</h4>
+        <div class="target-row"><div class="label">Target</div><div class="value">629</div></div>
+        <div class="target-row"><div class="label">Achievement</div><div class="value" style="color:#F59E0B">578</div></div>
+        <div class="progress-track"><div class="progress-fill yellow" style="width:91.87%">91,87%</div></div>
+        <div class="target-row"><div class="label">Sisa Gap</div><div class="value" style="color:#F59E0B">51</div></div>
+        <div class="gap-box">
+          <div class="gap-title">&#9888; Butuh 10/hari (5 hari sisa)</div>
+          <p>Pace saat ini ~21/hari. <span class="multiplier ok">Achievable</span> — pace sudah 2x dari kebutuhan.</p>
+        </div>
+      </div>
+
+      <div class="target-card">
+        <h4>&#128176; SALES (REVENUE)</h4>
+        <div class="target-row"><div class="label">Target</div><div class="value">Rp62.915.890</div></div>
+        <div class="target-row"><div class="label">Achievement</div><div class="value" style="color:#059669">Rp62.915.890</div></div>
+        <div class="progress-track"><div class="progress-fill green" style="width:100%">100,00%</div></div>
+        <div class="target-row"><div class="label">Sisa Gap</div><div class="value" style="color:#059669">Rp0</div></div>
+        <div class="gap-box ok">
+          <div class="gap-title">&#10004; TARGET ACHIEVED!</div>
+          <p>Sales target sudah 100% tercapai. Harian Rp2.097.196.</p>
+        </div>
+      </div>
+
+      <div class="target-card">
+        <h4>&#128200; KONVERSI</h4>
+        <div class="target-row"><div class="label">Target</div><div class="value">10,00%</div></div>
+        <div class="target-row"><div class="label">Achievement</div><div class="value" style="color:#EF4444">6,96%</div></div>
+        <div class="progress-track"><div class="progress-fill red" style="width:69.59%">69,59%</div></div>
+        <div class="target-row"><div class="label">Sisa Gap</div><div class="value" style="color:#EF4444">-3,04pp</div></div>
+        <div class="gap-box">
+          <div class="gap-title">&#9888; KONVERSI DI BAWAH TARGET</div>
+          <p>6,96% vs target 10% = <span class="multiplier">0,70x target</span>. Banyak downloader tidak convert ke premium.</p>
+        </div>
+      </div>
+
+      <div class="target-card">
+        <h4>&#128178; RATA-RATA HARGA</h4>
+        <div class="target-row"><div class="label">Target</div><div class="value">Rp100.000</div></div>
+        <div class="target-row"><div class="label">Achievement</div><div class="value" style="color:#059669">Rp108.851</div></div>
+        <div class="progress-track"><div class="progress-fill green" style="width:100%">108,85%</div></div>
+        <div class="target-row"><div class="label">Over-achieve</div><div class="value" style="color:#059669">+Rp8.851</div></div>
+        <div class="gap-box ok">
+          <div class="gap-title">&#10004; TARGET EXCEEDED!</div>
+          <p>Rata-rata harga Rp108.851 vs target Rp100.000 = <span class="multiplier ok">1,09x target</span>.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="chart-grid">
+      <div class="chart-card">
+        <h3>Target vs Actual — Semua Metrik</h3>
+        <div class="chart-wrap"><canvas id="chartTargetVsActual"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <h3>Revenue Projection — Juni 2026</h3>
+        <div class="chart-wrap"><canvas id="chartProjection"></canvas></div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="tab-page hidden" id="tab-actionplan">
+    <div class="action-plan-header">
+      <h2>&#9889; Action Plan — JadiPrajurit Juli 2026</h2>
+      <p>10 aksi marketing + 10 aksi sales berdasarkan data analytics &amp; competitive intelligence</p>
+    </div>
+
+    <div class="plan-section-header">
+      <div class="plan-icon mkt">M</div>
+      <div><h3>Rencana Marketing</h3><span>10 aksi prioritas untuk akselerasi growth &amp; engagement</span></div>
+    </div>
+
+
+    <div class="action-card">
+      <div class="action-num mkt top3">1</div>
+      <div class="action-body">
+        <h4>Repurpose Top 50 TikTok ke IG Reels <span class="action-tag priority">PRIORITY</span></h4>
+        <p>Sort 1.159 TT videos by views, ambil 50 terbaik, re-edit dengan hook baru. Library 3Jt likes = goldmine content yang sudah terbukti viral.</p>
+        <div class="action-meta">
+          <span class="action-tag impact-high">&#9650; High Impact</span>
+          <span class="action-tag effort-low">&#9660; Low Effort</span>
+          <span class="action-tag time-now">&#9889; Do Now</span>
+        </div>
+        <div class="action-kpi">KPI: Target: ER IG naik dari 0,60% ke 1,0% dalam 30 hari</div>
+      </div>
+    </div>
+
+    <div class="action-card">
+      <div class="action-num mkt top3">2</div>
+      <div class="action-body">
+        <h4>Alif Towew Personal Brand Push <span class="action-tag priority">PRIORITY</span></h4>
+        <p>Face brand harus lebih visible. Day-in-life, tips langsung, weekly Q&A live. @bimbel.pradipta ER 11,84% karena personal touch.</p>
+        <div class="action-meta">
+          <span class="action-tag impact-high">&#9650; High Impact</span>
+          <span class="action-tag effort-med">&#8594; Med Effort</span>
+          <span class="action-tag time-now">&#9889; Do Now</span>
+        </div>
+        <div class="action-kpi">KPI: Target: ER naik 2x dalam 60 hari</div>
+      </div>
+    </div>
+
+    <div class="action-card">
+      <div class="action-num mkt top3">3</div>
+      <div class="action-body">
+        <h4>Testimoni Campaign Alumni TNI 3x/Minggu <span class="action-tag priority">PRIORITY</span></h4>
+        <p>1.581 active premium = pool testimoni besar. Video alumni lolos, screenshot chat, before/after skor. Tingkatkan dari 15% ke 20%.</p>
+        <div class="action-meta">
+          <span class="action-tag impact-high">&#9650; High Impact</span>
+          <span class="action-tag effort-med">&#8594; Med Effort</span>
+          <span class="action-tag time-week">&#128197; This Week</span>
+        </div>
+        <div class="action-kpi">KPI: Target: Conversion rate naik 25%</div>
+      </div>
+    </div>
+
+    <div class="action-card">
+      <div class="action-num mkt">4</div>
+      <div class="action-body">
+        <h4>Pelajari Format @bimbel.pradipta &amp; @kelasbimbel </h4>
+        <p>Dua akun kecil punya ER 11,84% dan 11,57%. Analyze format konten, hook pattern, caption style. Adopt best practices.</p>
+        <div class="action-meta">
+          <span class="action-tag impact-high">&#9650; High Impact</span>
+          <span class="action-tag effort-low">&#9660; Low Effort</span>
+          <span class="action-tag time-now">&#9889; Do Now</span>
+        </div>
+        <div class="action-kpi">KPI: Target: Adopt 3 format baru yang terbukti</div>
+      </div>
+    </div>
+
+    <div class="action-card">
+      <div class="action-num mkt">5</div>
+      <div class="action-body">
+        <h4>TikTok Daily Content Push </h4>
+        <p>TT 98K followers tapi hanya 1.159 videos. Increase ke 2x/hari short tips 15-30 detik. Pertahankan posisi #1 vs KelasBimbel (81.6K).</p>
+        <div class="action-meta">
+          <span class="action-tag impact-med">&#8594; Med Impact</span>
+          <span class="action-tag effort-med">&#8594; Med Effort</span>
+          <span class="action-tag time-week">&#128197; This Week</span>
+        </div>
+        <div class="action-kpi">KPI: Target: +100 TT followers/hari</div>
+      </div>
+    </div>
+
+    <div class="action-card">
+      <div class="action-num mkt">6</div>
+      <div class="action-body">
+        <h4>CTA Engagement di Setiap Post </h4>
+        <p>Avg 16 comments = OK tapi bisa lebih. Tambah CTA pertanyaan: 'Kamu mau Bintara AD, AL, atau AU?' — drive diskusi.</p>
+        <div class="action-meta">
+          <span class="action-tag impact-med">&#8594; Med Impact</span>
+          <span class="action-tag effort-low">&#9660; Low Effort</span>
+          <span class="action-tag time-now">&#9889; Do Now</span>
+        </div>
+        <div class="action-kpi">KPI: Target: Avg comments naik dari 16 ke 30</div>
+      </div>
+    </div>
+
+    <div class="action-card">
+      <div class="action-num mkt">7</div>
+      <div class="action-body">
+        <h4>Countdown Pendaftaran TNI Series </h4>
+        <p>Urgency content menjelang pendaftaran TNI. Combine dengan promo code. Historically, Apr spike = saat pendaftaran.</p>
+        <div class="action-meta">
+          <span class="action-tag impact-high">&#9650; High Impact</span>
+          <span class="action-tag effort-low">&#9660; Low Effort</span>
+          <span class="action-tag time-week">&#128197; This Week</span>
+        </div>
+        <div class="action-kpi">KPI: Target: Spike signups saat pendaftaran dibuka</div>
+      </div>
+    </div>
+
+    <div class="action-card">
+      <div class="action-num mkt">8</div>
+      <div class="action-body">
+        <h4>Kolaborasi Micro-Influencer Militer </h4>
+        <p>Partner dengan akun TNI lifestyle, motivasi militer. Cross-promotion untuk audiens baru yang already interested.</p>
+        <div class="action-meta">
+          <span class="action-tag impact-high">&#9650; High Impact</span>
+          <span class="action-tag effort-high">&#9650; High Effort</span>
+          <span class="action-tag time-month">&#128198; This Month</span>
+        </div>
+        <div class="action-kpi">KPI: Target: +3.000 followers baru dalam 30 hari</div>
+      </div>
+    </div>
+
+    <div class="action-card">
+      <div class="action-num mkt">9</div>
+      <div class="action-body">
+        <h4>App Review Screenshot Series </h4>
+        <p>Social proof dari app store reviews. Buat series konten screenshot review positif + overlay design.</p>
+        <div class="action-meta">
+          <span class="action-tag impact-med">&#8594; Med Impact</span>
+          <span class="action-tag effort-low">&#9660; Low Effort</span>
+          <span class="action-tag time-now">&#9889; Do Now</span>
+        </div>
+        <div class="action-kpi">KPI: Target: 8 posts dalam 2 minggu</div>
+      </div>
+    </div>
+
+    <div class="action-card">
+      <div class="action-num mkt">10</div>
+      <div class="action-body">
+        <h4>Weekend Live Class Preview Clips </h4>
+        <p>Potong momen terbaik Live Class jadi 30-60 detik clips. Tunjukkan kualitas pengajar Bintara/AKMIL/Tamtama.</p>
+        <div class="action-meta">
+          <span class="action-tag impact-med">&#8594; Med Impact</span>
+          <span class="action-tag effort-low">&#9660; Low Effort</span>
+          <span class="action-tag time-now">&#9889; Do Now</span>
+        </div>
+        <div class="action-kpi">KPI: Target: 5 clips/minggu</div>
+      </div>
+    </div>
+
+    <div style="margin-top:40px"></div>
+    <div class="plan-section-header">
+      <div class="plan-icon sls">S</div>
+      <div><h3>Rencana Sales</h3><span>10 aksi prioritas untuk boost revenue &amp; retention</span></div>
+    </div>
+
+
+    <div class="action-card">
+      <div class="action-num sls top3">1</div>
+      <div class="action-body">
+        <h4>Perpanjangan Push Campaign <span class="action-tag priority">PRIORITY</span></h4>
+        <p>Perpanjangan hanya 11% dari revenue. 1.581 active premium = pool besar. Notif in-app + WA blast ke user mendekati expire.</p>
+        <div class="action-meta">
+          <span class="action-tag impact-high">&#9650; High Impact</span>
+          <span class="action-tag effort-low">&#9660; Low Effort</span>
+          <span class="action-tag time-now">&#9889; Do Now</span>
+        </div>
+        <div class="action-kpi">KPI: Target: Perpanjangan naik dari 11% ke 20%</div>
+      </div>
+    </div>
+
+    <div class="action-card">
+      <div class="action-num sls top3">2</div>
+      <div class="action-body">
+        <h4>Flash Sale Menjelang Pendaftaran TNI <span class="action-tag priority">PRIORITY</span></h4>
+        <p>Bundle promo saat pendaftaran TNI dibuka. 'Bintara 3bln ONLY Rp89K'. Apr spike Rp62,9Jt = saat pendaftaran.</p>
+        <div class="action-meta">
+          <span class="action-tag impact-high">&#9650; High Impact</span>
+          <span class="action-tag effort-med">&#8594; Med Effort</span>
+          <span class="action-tag time-week">&#128197; This Week</span>
+        </div>
+        <div class="action-kpi">KPI: Target: +200 transaksi dalam 7 hari campaign</div>
+      </div>
+    </div>
+
+    <div class="action-card">
+      <div class="action-num sls top3">3</div>
+      <div class="action-body">
+        <h4>Upsell 3bln ke 6bln Package <span class="action-tag priority">PRIORITY</span></h4>
+        <p>User 3 bulan tawarkan upgrade ke 6bln saat mendekati expire. Bintara 3bln Rp109K → 6bln Rp129K (hanya +Rp20K).</p>
+        <div class="action-meta">
+          <span class="action-tag impact-high">&#9650; High Impact</span>
+          <span class="action-tag effort-low">&#9660; Low Effort</span>
+          <span class="action-tag time-now">&#9889; Do Now</span>
+        </div>
+        <div class="action-kpi">KPI: Target: 30 upsell/bulan = +Rp600K revenue</div>
+      </div>
+    </div>
+
+    <div class="action-card">
+      <div class="action-num sls">4</div>
+      <div class="action-body">
+        <h4>Fix Konversi Gap — 6,96% vs Target 10% </h4>
+        <p>Konversi di bawah target. Diagnosa: banyak downloader tidak convert. Improve onboarding flow + first-time user experience.</p>
+        <div class="action-meta">
+          <span class="action-tag impact-high">&#9650; High Impact</span>
+          <span class="action-tag effort-med">&#8594; Med Effort</span>
+          <span class="action-tag time-week">&#128197; This Week</span>
+        </div>
+        <div class="action-kpi">KPI: Target: Konversi naik dari 6,96% ke 10%</div>
+      </div>
+    </div>
+
+    <div class="action-card">
+      <div class="action-num sls">5</div>
+      <div class="action-body">
+        <h4>AKMIL Premium Package Focus </h4>
+        <p>AKMIL avg bayar Rp110-128K (lebih tinggi dari Bintara). Dedicated campaign untuk calon taruna AKMIL/AAL/AAU.</p>
+        <div class="action-meta">
+          <span class="action-tag impact-med">&#8594; Med Impact</span>
+          <span class="action-tag effort-med">&#8594; Med Effort</span>
+          <span class="action-tag time-month">&#128198; This Month</span>
+        </div>
+        <div class="action-kpi">KPI: Target: 30 AKMIL trx/bulan</div>
+      </div>
+    </div>
+
+    <div class="action-card">
+      <div class="action-num sls">6</div>
+      <div class="action-body">
+        <h4>PA PK TNI Awareness Campaign </h4>
+        <p>PA PK TNI avg Rp175K (tertinggi). Hanya 13 trx di Juni. Awareness sangat rendah — most users don't know this exists.</p>
+        <div class="action-meta">
+          <span class="action-tag impact-med">&#8594; Med Impact</span>
+          <span class="action-tag effort-med">&#8594; Med Effort</span>
+          <span class="action-tag time-month">&#128198; This Month</span>
+        </div>
+        <div class="action-kpi">KPI: Target: 25 PA PK trx/bulan</div>
+      </div>
+    </div>
+
+    <div class="action-card">
+      <div class="action-num sls">7</div>
+      <div class="action-body">
+        <h4>WA Broadcast Segmented </h4>
+        <p>Segment: Free, Expired, Active. Pesan berbeda per segment. Free = trial push. Expired = comeback deal.</p>
+        <div class="action-meta">
+          <span class="action-tag impact-high">&#9650; High Impact</span>
+          <span class="action-tag effort-med">&#8594; Med Effort</span>
+          <span class="action-tag time-week">&#128197; This Week</span>
+        </div>
+        <div class="action-kpi">KPI: Target: 5% conversion dari broadcast</div>
+      </div>
+    </div>
+
+    <div class="action-card">
+      <div class="action-num sls">8</div>
+      <div class="action-body">
+        <h4>Referral Program — Ajak Teman </h4>
+        <p>'Ajak 1 teman, dapat perpanjangan 1 bulan gratis.' Leverage 1.581 active users.</p>
+        <div class="action-meta">
+          <span class="action-tag impact-high">&#9650; High Impact</span>
+          <span class="action-tag effort-high">&#9650; High Effort</span>
+          <span class="action-tag time-month">&#128198; This Month</span>
+        </div>
+        <div class="action-kpi">KPI: Target: 100 referral/bulan</div>
+      </div>
+    </div>
+
+    <div class="action-card">
+      <div class="action-num sls">9</div>
+      <div class="action-body">
+        <h4>App Store Optimization (ASO) </h4>
+        <p>Update keywords, screenshots, description. Leverage signups momentum (8.306 di April).</p>
+        <div class="action-meta">
+          <span class="action-tag impact-med">&#8594; Med Impact</span>
+          <span class="action-tag effort-med">&#8594; Med Effort</span>
+          <span class="action-tag time-month">&#128198; This Month</span>
+        </div>
+        <div class="action-kpi">KPI: Target: +15% organic downloads</div>
+      </div>
+    </div>
+
+    <div class="action-card">
+      <div class="action-num sls">10</div>
+      <div class="action-body">
+        <h4>Monthly Revenue Target System </h4>
+        <p>Apr Rp62,9Jt → Mei Rp32,4Jt = tanpa sistem, revenue volatile. Implement weekly tracking.</p>
+        <div class="action-meta">
+          <span class="action-tag impact-high">&#9650; High Impact</span>
+          <span class="action-tag effort-low">&#9660; Low Effort</span>
+          <span class="action-tag time-now">&#9889; Do Now</span>
+        </div>
+        <div class="action-kpi">KPI: Target: Revenue stability ≥Rp30Jt/bulan</div>
+      </div>
+    </div>
+
+  </div>
+  <div class="tab-page hidden" id="tab-semua"></div>
+
+
+  <div class="footer">
+    Dashboard JadiPrajurit — PT Cerebrum Edukanesia Nusantara &copy; 2026<br>
+    Data Marketing: <a href="https://socialblade.com" target="_blank">SocialBlade</a> | Data Sales: Centil Analytics<br>
+    Generated 25 Juni 2026 | Co-founder &amp; Face: Alif Towew
+  </div>
+</div>
+
+
+<script>
+function showTab(tabName) {
+  var pages = document.querySelectorAll('.tab-page');
+  var btns = document.querySelectorAll('.tab-btn');
+  if (tabName === 'semua') {
+    pages.forEach(function(p) { p.classList.remove('hidden'); });
+    btns.forEach(function(b) { b.classList.toggle('active', b.getAttribute('data-tab') === 'semua'); });
+    Object.keys(allCharts).forEach(function(k) { if (allCharts[k] && typeof allCharts[k].resize === 'function') allCharts[k].resize(); });
+    return;
+  }
+  pages.forEach(function(p) { var id = p.id.replace('tab-', ''); p.classList.toggle('hidden', id !== tabName); });
+  btns.forEach(function(b) { b.classList.toggle('active', b.getAttribute('data-tab') === tabName); });
+  setTimeout(function() { Object.keys(allCharts).forEach(function(k) { if (allCharts[k] && typeof allCharts[k].resize === 'function') allCharts[k].resize(); }); }, 50);
+}
+
+var allCharts = {};
+function mk(id, cfg) {
+  try { var el = document.getElementById(id); if (!el) return null; return new Chart(el, cfg); }
+  catch(e) { console.error('Chart ' + id + ': ' + e); return null; }
+}
+
+// 1. IG Followers
+allCharts.igFollowers = mk('chartIGFollowers', { type:'bar', data:{ labels:['JadiPrajurit','Patriot Muda','Gen.Andalan','TarunaCendekia','Pradipta','KelasBimbel'], datasets:[{ label:'IG Followers', data:[120847,114804,90790,22491,22149,20081], backgroundColor:['#059669','#94A3B8','#94A3B8','#94A3B8','#94A3B8','#94A3B8'], borderRadius:6 }] }, options:{ responsive:true, maintainAspectRatio:false, indexAxis:'y', plugins:{legend:{display:false}}, scales:{x:{beginAtZero:true,grid:{color:'#F1F5F9'}},y:{grid:{display:false}}} } });
+
+// 2. IG ER
+allCharts.igER = mk('chartIGER', { type:'bar', data:{ labels:['Pradipta','KelasBimbel','JadiPrajurit','TarunaCendekia','Patriot Muda','Gen.Andalan'], datasets:[{ label:'ER (%)', data:[11.84,11.57,0.60,0.32,0.16,0.11], backgroundColor:function(ctx){var v=[11.84,11.57,0.60,0.32,0.16,0.11];return v[ctx.dataIndex]>=1.5?'#059669':v[ctx.dataIndex]>=0.5?'#F59E0B':'#EF4444';}, borderRadius:6 }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{y:{beginAtZero:true,grid:{color:'#F1F5F9'},title:{display:true,text:'ER (%)'}},x:{grid:{display:false}}} } });
+
+// 3. TT Followers
+allCharts.ttFollowers = mk('chartTTFollowers', { type:'bar', data:{ labels:['JadiPrajurit','KelasBimbel','Pradipta','Gen.Andalan'], datasets:[{ label:'TT Followers', data:[98100,81600,14800,629], backgroundColor:['#059669','#F59E0B','#3B82F6','#94A3B8'], borderRadius:6 }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{y:{beginAtZero:true,grid:{color:'#F1F5F9'}},x:{grid:{display:false}}} } });
+
+// 4. 14d IG Growth
+allCharts.ig14d = mk('chartIG14d', { type:'bar', data:{ labels:['JadiPrajurit','Patriot Muda','KelasBimbel','Gen.Andalan'], datasets:[{ label:'14d Growth', data:[812,98,82,-16], backgroundColor:function(ctx){var v=[812,98,82,-16];return v[ctx.dataIndex]>0?'#059669':'#EF4444';}, borderRadius:6 }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{y:{grid:{color:'#F1F5F9'}},x:{grid:{display:false}}} } });
+
+// 5. Health Score Radar
+allCharts.healthScore = mk('chartHealthScore', { type:'radar', data:{ labels:['Follower Size','Engagement','Growth','Content Volume','TikTok Presence','App Strength'], datasets:[{ label:'JadiPrajurit', data:[75,45,85,80,70,80], borderColor:'#059669', backgroundColor:'rgba(5,150,105,0.15)', borderWidth:2, pointBackgroundColor:'#059669' },{ label:'Industry Avg', data:[50,50,50,50,50,50], borderColor:'#94A3B8', backgroundColor:'rgba(148,163,184,0.05)', borderWidth:1, borderDash:[5,5], pointRadius:0 }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{position:'bottom'}}, scales:{r:{beginAtZero:true,max:100,ticks:{stepSize:25,font:{size:10}},grid:{color:'#E2E8F0'}}} } });
+
+// 6. User Signups
+allCharts.signups = mk('chartSignups', { type:'bar', data:{ labels:['Jan','Feb','Mar','Apr','Mei','Jun*'], datasets:[{ label:'Signups', data:[5064,3520,5159,8306,5448,3408], backgroundColor:function(ctx){var v=[5064,3520,5159,8306,5448,3408];return v[ctx.dataIndex]>=6000?'#059669':v[ctx.dataIndex]>=4000?'#34D399':'#6EE7B7';}, borderRadius:6 }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{y:{beginAtZero:true,grid:{color:'#F1F5F9'},title:{display:true,text:'Signups'}},x:{grid:{display:false}}} } });
+
+// 7. Revenue Trend
+allCharts.revenue = mk('chartRevenue', { type:'line', data:{ labels:['Oct 25','Nov 25','Des 25','Jan 26','Feb 26','Mar 26','Apr 26','Mei 26','Jun 26*'], datasets:[{ label:'Revenue (Jt)', data:[31.1,24.3,18.6,23.9,23.3,38.3,62.9,32.4,26.6], borderColor:'#059669', backgroundColor:'rgba(5,150,105,0.1)', borderWidth:3, pointBackgroundColor:'#059669', pointRadius:6, pointHoverRadius:8, fill:true, tension:0.3 },{ label:'Avg (excl Apr)', data:[27.3,27.3,27.3,27.3,27.3,27.3,27.3,27.3,27.3], borderColor:'#94A3B8', borderDash:[5,5], borderWidth:1, pointRadius:0, fill:false }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{position:'bottom'}}, scales:{y:{beginAtZero:true,grid:{color:'#F1F5F9'},title:{display:true,text:'Revenue (Juta Rp)'}},x:{grid:{display:false}}} } });
+
+// 8. Top Packages
+allCharts.topPkg = mk('chartTopPkg', { type:'bar', data:{ labels:['Bintara 3bln','Bintara 6bln','PA PK TNI 6bln','Tamtama 3bln','AKMIL 3bln'], datasets:[{ label:'Revenue (Rp)', data:[14450400,3384200,1925400,1564000,1547900], backgroundColor:['#059669','#34D399','#6EE7B7','#A7F3D0','#D1FAE5'], borderRadius:6 }] }, options:{ responsive:true, maintainAspectRatio:false, indexAxis:'y', plugins:{legend:{display:false},tooltip:{callbacks:{label:function(ctx){return 'Rp'+ctx.raw.toLocaleString('id-ID');}}}}, scales:{x:{beginAtZero:true,grid:{color:'#F1F5F9'}},y:{grid:{display:false}}} } });
+
+// 9. Perdana vs Perpanjangan
+allCharts.perdanaPerpanj = mk('chartPerdanaPerpanj', { type:'bar', data:{ labels:['Oct 25','Nov 25','Des 25','Jan 26','Feb 26','Mar 26','Apr 26','Mei 26','Jun 26*'], datasets:[ {label:'Perdana',data:[24.7,20.9,13.9,20.2,19.6,34.2,57.6,29.3,23.8],backgroundColor:'#059669',borderRadius:6}, {label:'Perpanjangan',data:[6.3,3.4,4.7,3.7,3.7,4.1,5.3,3.2,2.8],backgroundColor:'#6EE7B7',borderRadius:6} ] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{position:'top'}}, scales:{y:{beginAtZero:true,stacked:true,grid:{color:'#F1F5F9'},title:{display:true,text:'Juta Rp'}},x:{stacked:true,grid:{display:false}}} } });
+
+// 10. Transaction Trend
+allCharts.trxTrend = mk('chartTrxTrend', { type:'bar', data:{ labels:['Oct 25','Nov 25','Des 25','Jan 26','Feb 26','Mar 26','Apr 26','Mei 26','Jun 26*'], datasets:[{ label:'Trx Sukses', data:[242,182,157,180,166,315,576,296,250], backgroundColor:function(ctx){var v=[242,182,157,180,166,315,576,296,250];return v[ctx.dataIndex]>=400?'#059669':v[ctx.dataIndex]>=200?'#34D399':'#6EE7B7';}, borderRadius:6 }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{y:{beginAtZero:true,grid:{color:'#F1F5F9'},title:{display:true,text:'Transaksi'}},x:{grid:{display:false}}} } });
+
+// 11. Kompetitor Bubble
+allCharts.kompBubble = mk('chartKompBubble', { type:'bubble', data:{ datasets:[ {label:'JadiPrajurit',data:[{x:120847,y:0.60,r:15}],backgroundColor:'rgba(5,150,105,0.6)',borderColor:'#059669'}, {label:'Patriot Muda',data:[{x:114804,y:0.16,r:12}],backgroundColor:'rgba(148,163,184,0.6)',borderColor:'#94A3B8'}, {label:'Gen.Andalan',data:[{x:90790,y:0.11,r:10}],backgroundColor:'rgba(245,158,11,0.6)',borderColor:'#F59E0B'}, {label:'TarunaCendekia',data:[{x:22491,y:0.32,r:7}],backgroundColor:'rgba(239,68,68,0.4)',borderColor:'#EF4444'}, {label:'Pradipta',data:[{x:22149,y:11.84,r:10}],backgroundColor:'rgba(139,92,246,0.6)',borderColor:'#8B5CF6'}, {label:'KelasBimbel',data:[{x:20081,y:11.57,r:10}],backgroundColor:'rgba(236,72,153,0.6)',borderColor:'#EC4899'} ] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{position:'bottom',labels:{font:{size:10}}}}, scales:{x:{title:{display:true,text:'Followers'},grid:{color:'#F1F5F9'}},y:{title:{display:true,text:'ER (%)'},grid:{color:'#F1F5F9'},beginAtZero:true}} } });
+
+// 12. 14d Growth Kompetitor
+allCharts.komp14d = mk('chartKomp14d', { type:'bar', data:{ labels:['JadiPrajurit','Patriot Muda','KelasBimbel','Gen.Andalan'], datasets:[{ label:'14d Growth', data:[812,98,82,-16], backgroundColor:function(ctx){var v=[812,98,82,-16];return v[ctx.dataIndex]>0?'#059669':'#EF4444';}, borderRadius:6 }] }, options:{ responsive:true, maintainAspectRatio:false, indexAxis:'y', plugins:{legend:{display:false}}, scales:{x:{grid:{color:'#F1F5F9'}},y:{grid:{display:false}}} } });
+
+// 13. Pilar Ideal vs Actual
+allCharts.pilarIdeal = mk('chartPilarIdeal', { type:'bar', data:{ labels:['Edukasi','Tips & Trik','Testimoni','Promo & CTA','BTS'], datasets:[ {label:'Target (%)',data:[35,25,20,15,5],backgroundColor:'rgba(5,150,105,0.3)',borderColor:'#059669',borderWidth:2,borderRadius:6}, {label:'Aktual (%)',data:[45,15,15,20,5],backgroundColor:'rgba(239,68,68,0.3)',borderColor:'#EF4444',borderWidth:2,borderRadius:6} ] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{position:'top'}}, scales:{y:{beginAtZero:true,max:50,grid:{color:'#F1F5F9'}},x:{grid:{display:false}}} } });
+
+// 14. Engagement per Pilar
+allCharts.pilarEng = mk('chartPilarEng', { type:'bar', data:{ labels:['Edukasi','Tips & Trik','Testimoni','Promo & CTA','BTS'], datasets:[{ label:'Avg ER (%)', data:[0.45,0.75,0.90,0.30,0.55], backgroundColor:['#059669','#F59E0B','#3B82F6','#EF4444','#8B5CF6'], borderRadius:6 }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{y:{beginAtZero:true,grid:{color:'#F1F5F9'}},x:{grid:{display:false}}} } });
+
+// 15. Format Engagement
+allCharts.formatEng = mk('chartFormatEng', { type:'bar', data:{ labels:['Reels/Video','Carousel','Single Image','Story'], datasets:[{ label:'Avg ER (%)', data:[1.2,0.8,0.4,0.15], backgroundColor:['#059669','#3B82F6','#F59E0B','#EF4444'], borderRadius:6 }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{y:{beginAtZero:true,grid:{color:'#F1F5F9'},title:{display:true,text:'ER (%)'}},x:{grid:{display:false}}} } });
+
+// 16. Best Post Time
+allCharts.postTime = mk('chartPostTime', { type:'bar', data:{ labels:['06:00','08:00','10:00','12:00','14:00','16:00','18:00','20:00','22:00'], datasets:[{ label:'Engagement Index', data:[30,55,40,70,35,60,85,95,45], backgroundColor:function(ctx){var v=[30,55,40,70,35,60,85,95,45];return v[ctx.dataIndex]>=80?'#059669':v[ctx.dataIndex]>=50?'#F59E0B':'#D1D5DB';}, borderRadius:6 }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false},annotation:{}}, scales:{y:{beginAtZero:true,max:100,grid:{color:'#F1F5F9'},title:{display:true,text:'Index'}},x:{grid:{display:false}}} } });
+
+// 17. Target vs Actual
+allCharts.targetVsActual = mk('chartTargetVsActual', { type:'bar', data:{ labels:['Downloader','User Premium','Sales (Jt)','Konversi (%)','Avg Harga (K)'], datasets:[ {label:'Target',data:[6292,629,62.9,10,100],backgroundColor:'rgba(5,150,105,0.3)',borderColor:'#059669',borderWidth:2,borderRadius:6}, {label:'Actual',data:[8306,578,62.9,6.96,108.9],backgroundColor:function(ctx){var pct=[132,92,100,69.6,108.9];return pct[ctx.dataIndex]>=100?'rgba(5,150,105,0.5)':pct[ctx.dataIndex]>=80?'rgba(245,158,11,0.5)':'rgba(239,68,68,0.5)';},borderRadius:6} ] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{position:'top'}}, scales:{y:{beginAtZero:true,grid:{color:'#F1F5F9'}},x:{grid:{display:false}}} } });
+
+// 16. Projection
+allCharts.projection = mk('chartProjection', { type:'line', data:{ labels:['1 Jun','5','10','15','20','25','30 Jun'], datasets:[ {label:'Target Pace',data:[0,10.5,21.0,31.5,42.0,52.4,62.9],borderColor:'#059669',borderDash:[5,5],borderWidth:2,pointRadius:0,fill:false}, {label:'Actual',data:[0,4.2,9.8,15.6,21.0,26.6,null],borderColor:'#EF4444',borderWidth:2,pointRadius:4,pointBackgroundColor:'#EF4444',fill:false}, {label:'Projected',data:[null,null,null,null,null,26.6,31.9],borderColor:'#F59E0B',borderDash:[3,3],borderWidth:2,pointRadius:3,fill:false} ] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{position:'bottom'}}, scales:{y:{beginAtZero:true,max:70,grid:{color:'#F1F5F9'},title:{display:true,text:'Revenue (Juta Rp)'}},x:{grid:{display:false}}} } });
+
+// 17. Avg Trx Value
+allCharts.avgTrx = mk('chartAvgTrx', { type:'line', data:{ labels:['Oct 25','Nov 25','Des 25','Jan 26','Feb 26','Mar 26','Apr 26','Mei 26','Jun 26*'], datasets:[{ label:'Avg Trx (Rp)', data:[128379,133255,118659,132819,140386,121647,109229,109605,106422], borderColor:'#8B5CF6', backgroundColor:'rgba(139,92,246,0.1)', borderWidth:2, pointBackgroundColor:'#8B5CF6', pointRadius:5, fill:true, tension:0.3 }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false},tooltip:{callbacks:{label:function(ctx){return 'Rp'+Math.round(ctx.raw).toLocaleString('id-ID');}}}}, scales:{y:{grid:{color:'#F1F5F9'},title:{display:true,text:'Rp'}},x:{grid:{display:false}}} } });
+
+// 18. New vs Returning
+allCharts.newReturn = mk('chartNewReturn', { type:'bar', data:{ labels:['Oct 25','Nov 25','Des 25','Jan 26','Feb 26','Mar 26','Apr 26','Mei 26','Jun 26*'], datasets:[ {label:'New Buyers',data:[186,153,118,156,138,278,527,265,221],backgroundColor:'#059669',borderRadius:6}, {label:'Returning',data:[56,28,38,24,28,36,46,29,29],backgroundColor:'#6EE7B7',borderRadius:6} ] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{position:'top'}}, scales:{y:{beginAtZero:true,stacked:true,grid:{color:'#F1F5F9'}},x:{stacked:true,grid:{display:false}}} } });
+
+</script>
+</body>
+</html>
